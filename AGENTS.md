@@ -270,6 +270,7 @@ v1 报告两条头牌 P1 经独立核对证伪/收窄后出 v2 修订版，本�
    - 该故障**不会被任何本机验证发现**：宿主机有 openssl，`npm run build`、全部单测、生产构建与浏览器走查都正常；只有真正构建镜像并在容器内执行 Prisma 命令才会暴露。**容器部署路径必须实机验证，不能从本机通过推断。**
 6.3 **runner 镜像必须带 `next.config.mjs`**（2026-09-21 同批暴露）。本项目的 `distDir` 读 `NEXT_DIST_DIR`（构建产物在 `.next-build`，非默认 `.next`），配置文件不进镜像则 `next start` 去找 `.next` 并报 `Could not find a production build`，容器无限重启。该文件还承载 `serverExternalPackages`（缺则 `@napi-rs/canvas`/`unpdf` 依赖链上的路由 500）、`serverActions.bodySizeLimit`（材料上传 25MB）与全站安全响应头——**即便容器能起来，缺配置也是错的部署**。非 standalone 模式下 `next start` 的运行时最小集为：`next.config.mjs` + `.next-build` + `public` + `node_modules` + `package.json`；`instrumentation.ts` 已编译进 `.next-build/server/`，无需单独 COPY。
 6.4 **首次初始化必须走 `npm run db:init`，seed 不再靠人工记忆**（2026-12-02 部署反馈）。`postmigrate` 钩子把 `prisma db seed` 接在 `prisma migrate deploy` 之后，`db:init` 是唯一入口；runner 镜像自带 `src/`、`tsconfig.json` 与 `next-env.d.ts`，无需临时挂载即可在容器内完成初始化。生产进程启动时检查是否存在启用的系统超级管理员：缺失或数据库不可达时写明确错误日志，登录页同步显示初始化提示，不再让部署缺口直到用户尝试登录才暴露。密钥与管理员密码仍只从环境变量读取，禁止写入仓库或文档示例。
+6.5 **品牌改名触及派生标签与数据库函数时只允许全新库**（2026-12-02 用户明确确认现有部署数据可丢弃）。证件盲索引与桌面取件令牌的 HMAC 域分隔标签、数据库触发器函数名均已改为 `kingknow:*` / `kingknow_*`。代价是旧盲索引与未过期令牌全部失效，且已执行过的旧版迁移内容发生变更——**只能重建数据库后全新安装，不得对保留数据的库执行 migrate deploy 期待自动改名**。历史审计报告中的演练库名与原路径仍按事实保留，不随品牌替换。
 7. **删除文件、`.env` / CI 修改、`git reset/rebase/push`、生产部署**必须先征得叶森确认（红线）。
 8. **附件**默认私有存储在 `storage/`，下载经鉴权 API，不暴露公开直链。
 

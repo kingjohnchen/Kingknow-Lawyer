@@ -114,7 +114,7 @@ export async function seedWorkflowDemo(db: PrismaClient, ownerId: string) {
       await tx.deadline.create({ data: { procedureId: p1.id, title: '演示 · 答辩期（人工调整）', category: 'RESPONSE', dueAt: at(-5), confirmStatus: 'ADJUSTED', adjustedById: ownerId, adjustedAt: at(-6) } });
       await tx.deadline.create({ data: { procedureId: p2.id, title: '演示 · 执行申请期限', category: 'ENFORCEMENT', dueAt: at(30), basis: '民事诉讼法第二百五十条（演示）' } });
       const hearing = await tx.hearing.create({ data: { procedureId: p1.id, title: '演示 · 一审开庭', room: '第三法庭', address: '上海市黄浦区（虚构）', judge: '吴法官（虚构）', startsAt: at(-25, 2), endsAt: at(-25, 5) } });
-      // Task/Deadline/Hearing 插入时由 lawlink_assign_work 触发器自动建责任行；此处把开庭责任闭环为已完成
+      // Task/Deadline/Hearing 插入时由 kingknow_assign_work 触发器自动建责任行；此处把开庭责任闭环为已完成
       await tx.workResponsibility.updateMany({ where: { hearingId: hearing.id }, data: { acceptedAt: at(-30), state: 'DONE', closedAt: at(-24), reason: '演示 · 庭后责任闭环' } });
       for (const [channel, day, whom, content] of [['PHONE', -30, '蒋雨桐', '演示沟通：确认委托范围与首期费用支付安排。'], ['WECHAT', -22, '蒋雨桐', '演示沟通：发送一审庭审要点提示。'], ['COURT', -20, '黄浦法院', '演示记录：收到一审判决书，向当事人转达。']] as const) {
         await tx.note.create({ data: { matterId: m.id, authorId: ownerId, channel: channel as never, withWhom: whom, occurredAt: at(day), content } });

@@ -8,13 +8,13 @@
 >
 > 适用对象：独立律师、中小律所负责人、没有 Linux / Docker 经验的安装人员
 
-> **版本范围**：本指南用于 `v2.0.0` 全新安装；旧库升级须按第十五节及增量升级指南执行。整套云服务器 / Docker / Caddy 部署未在本次重跑，测试结果见[发布验证](./RELEASE-VALIDATION-v2.0.0.md)。
+> **版本范围**：本指南用于 `v2.0.0` 全新安装；旧库升级须按第十五节及增量升级指南执行。整套云服务器 / Docker 部署未在本次重跑；HTTPS 入口提供 Caddy 与 Nginx 两套可选方案，测试结果见[发布验证](./RELEASE-VALIDATION-v2.0.0.md)。
 >
 > 同目录 Word 安装指南是 v1.2 历史副本，未随本轮修订，不作为当前步骤依据。
 
 ## 部署方案
 
-如果准备存放真实案件材料，建议购买 **4 核 CPU、8 GB 内存、100 GB SSD、10 Mbps 或以上带宽**的云服务器，并准备一个单独的二级域名，例如 `law.example.com`。系统选择 Ubuntu Server 24.04 LTS，使用 Docker Compose 运行 Kingknow 和 PostgreSQL，再用 Caddy 自动配置 HTTPS。资源表为经验估算，不构成容量或稳定性承诺。
+如果准备存放真实案件材料，建议购买 **4 核 CPU、8 GB 内存、100 GB SSD、10 Mbps 或以上带宽**的云服务器，并准备一个单独的二级域名，例如 `law.example.com`。系统选择 Ubuntu Server 24.04 LTS，使用 Docker Compose 运行 Kingknow 和 PostgreSQL，再用 Caddy（自动证书）或 Nginx（手动证书）配置 HTTPS 反向代理。资源表为经验估算，不构成容量或稳定性承诺。
 
 不建议把 2 核 2 GB 的低配服务器用于正式环境；首次构建 Kingknow 时可能内存不足。2 核 4 GB、50 GB SSD 只适合 1—3 人短期试用。附件较多时，磁盘容量应优先增加。
 
@@ -31,7 +31,7 @@ Kingknow 当前仍属于早期版本。正式导入真实案件前，至少要�
 
 安装完成后的访问路径如下：
 
-`律师的浏览器 → HTTPS 域名 → Caddy 安全入口 → Kingknow → PostgreSQL 数据库 / 加密附件`
+`律师的浏览器 → HTTPS 域名 → Caddy 或 Nginx 安全入口 → Kingknow → PostgreSQL 数据库 / 加密附件`
 
 日常使用时，律师只需要在浏览器打开自己的域名，不需要接触服务器命令。服务器命令主要在首次安装、备份和版本更新时使用。新版本的权限及首次配置步骤见[本版使用与升级说明](./RELEASE-GUIDE-v2.md)。
 
@@ -166,7 +166,7 @@ sudo systemctl is-active docker
 ```bash
 sudo mkdir -p /opt/kingknow
 sudo chown -R "$(id -un)":"$(id -gn)" /opt/kingknow
-git clone --branch v2.0.0 --depth 1 https://github.com/lawflow-boop/LawLink.git /opt/kingknow
+git clone --branch v2.0.0 --depth 1 https://github.com/kingjohnchen/Kingknow-Lawyer.git /opt/kingknow
 cd /opt/kingknow
 ```
 
@@ -381,9 +381,13 @@ getent ahostsv4 YOUR_DOMAIN
 
 输出中应出现云服务器公网 IPv4。
 
-## 十一、安装 HTTPS 安全入口 Caddy
+## 十一、安装 HTTPS 安全入口：Caddy 或 Nginx
 
-### 1. 安装 Caddy
+两套方案任选其一即可，不要同时启用。Caddy 自动申请并续期证书，适合大多数用户；Nginx 适合已有 Nginx 运维习惯、需要自定义 header 或复用现有证书的场景。
+
+### 方案 A：Caddy（自动 HTTPS，推荐）
+
+#### 1. 安装 Caddy
 
 逐段执行 Caddy 官方安装命令：
 
@@ -397,7 +401,7 @@ sudo apt update
 sudo apt install -y caddy
 ```
 
-### 2. 配置域名转发
+#### 2. 配置域名转发
 
 ```bash
 sudo nano /etc/caddy/Caddyfile
@@ -421,7 +425,80 @@ sudo systemctl is-active caddy
 
 最后一行应显示 `active`。只要域名已经指向服务器，且安全组开放 `80`、`443`，Caddy 会自动申请和续期 HTTPS 证书，并把 HTTP 自动跳转到 HTTPS。
 
-### 3. 用自己电脑的浏览器验证
+### 方案 B：Nginx（手动 HTTPS）
+
+仓库提供配置模板 `deploy/nginx/kingknow.conf.example`，已包含 HTTP → HTTPS 跳转、WebSocket 头、长连接超时和 `client_max_body_size 32m`（与 Server Action 的 25MB 上传限制对齐）。以下以域名 `law.example.com` 为例。
+
+#### 1. 安装 Nginx 与 certbot
+
+```bash
+sudo apt update
+sudo apt install -y nginx certbot
+```
+
+#### 2. 先申请证书
+
+证书申请时 Nginx 需要短暂停止占用 80 端口：
+
+```bash
+sudo systemctl stop nginx
+sudo certbot certonly --standalone -d law.example.com --email you@example.com --agree-tos --no-eff-email
+sudo systemctl start nginx
+```
+
+成功标准：证书文件出现在 `/etc/letsencrypt/live/law.example.com/`。
+
+#### 3. 安装配置模板
+
+在仓库根目录（例如 `/opt/kingknow`）执行：
+
+```bash
+sudo mkdir -p /var/www/certbot
+sudo cp deploy/nginx/kingknow.conf.example /etc/nginx/sites-available/kingknow.conf
+sudo sed -i "s/YOUR_DOMAIN/law.example.com/g" /etc/nginx/sites-available/kingknow.conf
+sudo ln -s /etc/nginx/sites-available/kingknow.conf /etc/nginx/sites-enabled/kingknow.conf
+sudo rm -f /etc/nginx/sites-enabled/default
+sudo nginx -t
+sudo systemctl reload nginx
+```
+
+`nginx -t` 必须显示 `syntax is ok` 和 `test is successful` 后再 reload。
+
+#### 4. 更新 NEXTAUTH_URL 并重启应用
+
+反向代理改成 HTTPS 后，必须让 Kingknow 也知道自己运行在 HTTPS 域名下，否则登录回调与 Cookie 会不匹配：
+
+```bash
+sudo nano /opt/kingknow/.env
+```
+
+把 `NEXTAUTH_URL` 改为：
+
+```text
+NEXTAUTH_URL="https://law.example.com"
+```
+
+然后重启应用：
+
+```bash
+cd /opt/kingknow
+sudo docker compose --profile full up -d --force-recreate app
+```
+
+#### 5. 检查证书自动续期
+
+```bash
+sudo certbot renew --dry-run
+```
+
+certbot 的 systemd timer 会自动续期；证书更新后 Nginx 需要 reload，可加一个续期钩子：
+
+```bash
+sudo sh -c 'printf "#!/bin/sh\nsystemctl reload nginx\n" > /etc/letsencrypt/renewal-hooks/deploy/reload-nginx.sh'
+sudo chmod +x /etc/letsencrypt/renewal-hooks/deploy/reload-nginx.sh
+```
+
+### 验证：用自己电脑的浏览器验证
 
 打开：
 
@@ -630,7 +707,7 @@ rm -rf /opt/kingknow
 - [ ] 服务器配置至少达到计划使用规模；
 - [ ] 安全组只开放必要的 22、80、443；
 - [ ] `3000`、`5432` 只绑定 `127.0.0.1`；
-- [ ] 域名和 HTTPS 正常，无证书警告；
+- [ ] 域名和 HTTPS 正常，无证书警告；Caddy 或 Nginx 方案二选一，Nginx 已设置 `X-Forwarded-Proto` 且 `client_max_body_size >= 25m`；
 - [ ] 已处理适用的依赖安全风险并重跑审计、测试和构建；
 - [ ] 管理员密码已修改，每人使用独立账号；
 - [ ] 业务岗位、系统管理、团队访问和事项审批分别配置并验证；
@@ -646,7 +723,7 @@ rm -rf /opt/kingknow
 
 ## 十九、官方参考资料
 
-- [Kingknow GitHub 仓库](https://github.com/lawflow-boop/LawLink)
+- [Kingknow GitHub 仓库](https://github.com/kingjohnchen/Kingknow-Lawyer)
 - [Ubuntu 24.04 LTS 发布说明与支持期](https://documentation.ubuntu.com/release-notes/24.04/)
 - [Docker Engine：Ubuntu 官方安装方法](https://docs.docker.com/engine/install/ubuntu/)
 - [Docker 端口发布与本机绑定说明](https://docs.docker.com/engine/network/port-publishing/)
@@ -655,6 +732,8 @@ rm -rf /opt/kingknow
 - [Caddy 官方安装方法](https://caddyserver.com/docs/install)
 - [Caddy HTTPS 快速指南](https://caddyserver.com/docs/quick-starts/https)
 - [Caddy 自动 HTTPS 说明](https://caddyserver.com/docs/automatic-https)
+- [Nginx 官方文档](https://nginx.org/en/docs/)
+- [Certbot 官方文档](https://certbot.eff.org/docs/)
 
 ---
 

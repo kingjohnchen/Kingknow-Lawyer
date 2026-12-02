@@ -33,7 +33,7 @@ const DOC = "cdocume00000000000000000001";
 
 function sign(payload: object): string {
   const body = Buffer.from(JSON.stringify(payload)).toString("base64url");
-  const key = createHmac("sha256", getStorageEncryptionKey()).update("lawlink:desktop-checkout:v1").digest();
+  const key = createHmac("sha256", getStorageEncryptionKey()).update("kingknow:desktop-checkout:v1").digest();
   return `${body}.${createHmac("sha256", key).update(body).digest("base64url")}`;
 }
 

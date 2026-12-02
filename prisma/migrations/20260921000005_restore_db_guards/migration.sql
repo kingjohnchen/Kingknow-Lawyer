@@ -23,7 +23,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- 事项新建即确定责任，覆盖导入、规则生成和普通表单；不回填旧事项。
-CREATE OR REPLACE FUNCTION lawlink_assign_work() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE OR REPLACE FUNCTION kingknow_assign_work() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE responsible text; work_id text; is_done boolean; case_id text;
 BEGIN
  IF TG_TABLE_NAME='Task' THEN
@@ -49,7 +49,7 @@ BEGIN
 END;
 $$;
 
-CREATE OR REPLACE FUNCTION lawlink_complete_work() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE OR REPLACE FUNCTION kingknow_complete_work() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
  IF NEW.completed IS DISTINCT FROM OLD.completed THEN
   IF NEW.completed THEN UPDATE "WorkResponsibility" SET state='DONE',"closedAt"=NOW(),reason='标记完成',revision=revision+1 WHERE ("taskId"=NEW.id OR "deadlineId"=NEW.id) AND state='OPEN';
@@ -60,7 +60,7 @@ BEGIN
 END;
 $$;
 
-CREATE OR REPLACE FUNCTION lawlink_change_work_date() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE OR REPLACE FUNCTION kingknow_change_work_date() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE prior_date timestamp; next_date timestamp;
 BEGIN
  IF TG_TABLE_NAME='Hearing' THEN prior_date=OLD."startsAt";next_date=NEW."startsAt";ELSE prior_date=OLD."dueAt";next_date=NEW."dueAt";END IF;
@@ -72,7 +72,7 @@ BEGIN
 END;
 $$;
 
-CREATE OR REPLACE FUNCTION lawlink_guard_task_owner() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE OR REPLACE FUNCTION kingknow_guard_task_owner() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
  IF EXISTS(SELECT 1 FROM "WorkResponsibility" WHERE "taskId"=NEW.id AND "assigneeId" IS DISTINCT FROM NEW."assigneeId") THEN RAISE EXCEPTION '责任变更须经接收人确认';END IF;
  RETURN NEW;
@@ -88,26 +88,26 @@ CREATE TRIGGER audit_log_no_delete BEFORE DELETE ON "AuditLog"
   FOR EACH ROW EXECUTE FUNCTION "audit_log_forbid_delete"();
 
 DROP TRIGGER IF EXISTS "Task_responsibility_create" ON "Task";
-CREATE TRIGGER "Task_responsibility_create" AFTER INSERT ON "Task" FOR EACH ROW EXECUTE FUNCTION lawlink_assign_work();
+CREATE TRIGGER "Task_responsibility_create" AFTER INSERT ON "Task" FOR EACH ROW EXECUTE FUNCTION kingknow_assign_work();
 DROP TRIGGER IF EXISTS "Deadline_responsibility_create" ON "Deadline";
-CREATE TRIGGER "Deadline_responsibility_create" AFTER INSERT ON "Deadline" FOR EACH ROW EXECUTE FUNCTION lawlink_assign_work();
+CREATE TRIGGER "Deadline_responsibility_create" AFTER INSERT ON "Deadline" FOR EACH ROW EXECUTE FUNCTION kingknow_assign_work();
 DROP TRIGGER IF EXISTS "Hearing_responsibility_create" ON "Hearing";
-CREATE TRIGGER "Hearing_responsibility_create" AFTER INSERT ON "Hearing" FOR EACH ROW EXECUTE FUNCTION lawlink_assign_work();
+CREATE TRIGGER "Hearing_responsibility_create" AFTER INSERT ON "Hearing" FOR EACH ROW EXECUTE FUNCTION kingknow_assign_work();
 
 DROP TRIGGER IF EXISTS "Task_responsibility_complete" ON "Task";
-CREATE TRIGGER "Task_responsibility_complete" AFTER UPDATE OF completed ON "Task" FOR EACH ROW EXECUTE FUNCTION lawlink_complete_work();
+CREATE TRIGGER "Task_responsibility_complete" AFTER UPDATE OF completed ON "Task" FOR EACH ROW EXECUTE FUNCTION kingknow_complete_work();
 DROP TRIGGER IF EXISTS "Deadline_responsibility_complete" ON "Deadline";
-CREATE TRIGGER "Deadline_responsibility_complete" AFTER UPDATE OF completed ON "Deadline" FOR EACH ROW EXECUTE FUNCTION lawlink_complete_work();
+CREATE TRIGGER "Deadline_responsibility_complete" AFTER UPDATE OF completed ON "Deadline" FOR EACH ROW EXECUTE FUNCTION kingknow_complete_work();
 
 DROP TRIGGER IF EXISTS "Task_date_change" ON "Task";
-CREATE TRIGGER "Task_date_change" AFTER UPDATE OF "dueAt" ON "Task" FOR EACH ROW EXECUTE FUNCTION lawlink_change_work_date();
+CREATE TRIGGER "Task_date_change" AFTER UPDATE OF "dueAt" ON "Task" FOR EACH ROW EXECUTE FUNCTION kingknow_change_work_date();
 DROP TRIGGER IF EXISTS "Deadline_date_change" ON "Deadline";
-CREATE TRIGGER "Deadline_date_change" AFTER UPDATE OF "dueAt" ON "Deadline" FOR EACH ROW EXECUTE FUNCTION lawlink_change_work_date();
+CREATE TRIGGER "Deadline_date_change" AFTER UPDATE OF "dueAt" ON "Deadline" FOR EACH ROW EXECUTE FUNCTION kingknow_change_work_date();
 DROP TRIGGER IF EXISTS "Hearing_date_change" ON "Hearing";
-CREATE TRIGGER "Hearing_date_change" AFTER UPDATE OF "startsAt" ON "Hearing" FOR EACH ROW EXECUTE FUNCTION lawlink_change_work_date();
+CREATE TRIGGER "Hearing_date_change" AFTER UPDATE OF "startsAt" ON "Hearing" FOR EACH ROW EXECUTE FUNCTION kingknow_change_work_date();
 
 DROP TRIGGER IF EXISTS "Task_owner_guard" ON "Task";
-CREATE TRIGGER "Task_owner_guard" BEFORE UPDATE OF "assigneeId" ON "Task" FOR EACH ROW EXECUTE FUNCTION lawlink_guard_task_owner();
+CREATE TRIGGER "Task_owner_guard" BEFORE UPDATE OF "assigneeId" ON "Task" FOR EACH ROW EXECUTE FUNCTION kingknow_guard_task_owner();
 
 -- ============================================================
 -- 3) CHECK 约束（25 个，自主库现行定义导出）

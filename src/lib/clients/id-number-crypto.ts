@@ -20,7 +20,7 @@ function blindKey(): Buffer {
     // 直接从环境读取主密钥（与 storage/crypto 相同来源），HMAC 域分离。
     const master = process.env.STORAGE_ENCRYPTION_KEY;
     if (!master) throw new ActionError("STORAGE_ENCRYPTION_KEY 未配置：证件号加密与盲索引不可用");
-    cachedBlindKey = createHmac("sha256", master).update("lawlink:client-id-blind:v1").digest();
+    cachedBlindKey = createHmac("sha256", master).update("kingknow:client-id-blind:v1").digest();
   }
   return cachedBlindKey;
 }

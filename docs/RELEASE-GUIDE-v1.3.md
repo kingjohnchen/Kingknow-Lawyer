@@ -130,7 +130,7 @@ npx prisma migrate resolve --rolled-back 20260921000004_archive_borrow
 
 ## 验证与尚未覆盖的范围
 
-v1.3.0 隔离副本已通过 56 个测试文件、449 项测试、lint、类型检查、Prisma 校验、生产构建和登录页启动检查。v1.3.1 的完整空库迁移、seed 和基础查询以[对应提交的 CI](https://github.com/lawflow-boop/LawLink/actions/workflows/ci.yml)为准；不能用其他提交的绿灯代替。
+v1.3.0 隔离副本已通过 56 个测试文件、449 项测试、lint、类型检查、Prisma 校验、生产构建和登录页启动检查。v1.3.1 的完整空库迁移、seed 和基础查询以[对应提交的 CI](https://github.com/kingjohnchen/Kingknow-Lawyer/actions/workflows/ci.yml)为准；不能用其他提交的绿灯代替。
 
 `/api/health` 只返回进程响应，不检查数据库连接、用户权限、备份或外部服务。正式验收须包含登录后的实际业务流程。自动测试和依赖审计不是安全认证。
 

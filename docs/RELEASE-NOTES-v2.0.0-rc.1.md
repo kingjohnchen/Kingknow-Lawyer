@@ -6,7 +6,7 @@ Kingknow 2.0 是一次覆盖界面、案件办理、权限管理、财务和归�
 
 > 本文介绍相对 **1.0 的累计变化**。管理后台、岗位与审批权限等已在 1.3 系列引入；法院短信、日历订阅和期限引擎在早期已有基础能力，本次继续增强。原计划中的 1.4.0 尚未公开发布，本次统一命名为 2.0 候选版。
 >
-> **安装边界：本候选版面向独立空库试用，暂不支持 1.x 原库直接升级。** `0_init` 是新库完整结构，标记基线已应用不会转换旧数据。请先阅读[使用与升级说明](https://github.com/lawflow-boop/LawLink/blob/v2.0.0-rc.1/docs/RELEASE-GUIDE-v2.md)。
+> **安装边界：本候选版面向独立空库试用，暂不支持 1.x 原库直接升级。** `0_init` 是新库完整结构，标记基线已应用不会转换旧数据。请先阅读[使用与升级说明](https://github.com/kingjohnchen/Kingknow-Lawyer/blob/v2.0.0-rc.1/docs/RELEASE-GUIDE-v2.md)。
 
 ## 相比 1.0，有哪些变化？
 
@@ -84,7 +84,7 @@ Kingknow 2.0 是一次覆盖界面、案件办理、权限管理、财务和归�
 
 ## 验证与已知限制
 
-本次验证范围及结果见[发布检查记录](https://github.com/lawflow-boop/LawLink/blob/v2.0.0-rc.1/docs/RELEASE-VALIDATION-v2.0.0-rc.1.md)。自动检查不等于完整业务验收或安全认证。
+本次验证范围及结果见[发布检查记录](https://github.com/kingjohnchen/Kingknow-Lawyer/blob/v2.0.0-rc.1/docs/RELEASE-VALIDATION-v2.0.0-rc.1.md)。自动检查不等于完整业务验收或安全认证。
 
 - 尚未提供 1.x 到本版的通用无损升级路径。
 
@@ -99,9 +99,9 @@ Kingknow 2.0 是一次覆盖界面、案件办理、权限管理、财务和归�
 
 公开发行不包含开发者本地的演示案件、客户、财务记录、附件或数据库备份。全新初始化仅建立管理员与系统基础配置，业务列表为空。
 
-- [安装与首次配置](https://github.com/lawflow-boop/LawLink/blob/v2.0.0-rc.1/README.md)
-- [使用与升级边界](https://github.com/lawflow-boop/LawLink/blob/v2.0.0-rc.1/docs/RELEASE-GUIDE-v2.md)
-- [详细变更记录](https://github.com/lawflow-boop/LawLink/blob/v2.0.0-rc.1/CHANGELOG.md)
-- [自 v1.3.2 起的代码比较](https://github.com/lawflow-boop/LawLink/compare/v1.3.2...v2.0.0-rc.1)
+- [安装与首次配置](https://github.com/kingjohnchen/Kingknow-Lawyer/blob/v2.0.0-rc.1/README.md)
+- [使用与升级边界](https://github.com/kingjohnchen/Kingknow-Lawyer/blob/v2.0.0-rc.1/docs/RELEASE-GUIDE-v2.md)
+- [详细变更记录](https://github.com/kingjohnchen/Kingknow-Lawyer/blob/v2.0.0-rc.1/CHANGELOG.md)
+- [自 v1.3.2 起的代码比较](https://github.com/kingjohnchen/Kingknow-Lawyer/compare/v1.3.2...v2.0.0-rc.1)
 
-欢迎通过 Issues 提交可复现问题和使用反馈。请先脱敏案件、身份及财务信息；安全漏洞请依 [Security Policy](https://github.com/lawflow-boop/LawLink/blob/v2.0.0-rc.1/SECURITY.md) 私下报告。
+欢迎通过 Issues 提交可复现问题和使用反馈。请先脱敏案件、身份及财务信息；安全漏洞请依 [Security Policy](https://github.com/kingjohnchen/Kingknow-Lawyer/blob/v2.0.0-rc.1/SECURITY.md) 私下报告。

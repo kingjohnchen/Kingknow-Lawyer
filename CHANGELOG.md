@@ -5,7 +5,7 @@
 > **升级前必读**：自 v0.48 起的数据库迁移**不可逆**（v0.48 删除了旧的 `Preservation` 单表模型）。
 > Prisma 迁移没有回滚脚本，升级后仅切换代码无法退回旧版本。
 > **升级前请先运行 `./scripts/backup.sh`**，这是唯一可靠的回退手段。
-> 想继续使用旧版本的，见 [v0.47 tag](https://github.com/lawflow-boop/LawLink/releases/tag/v0.47)。
+> 想继续使用旧版本的，见 [v0.47 tag](https://github.com/kingjohnchen/Kingknow-Lawyer/releases/tag/v0.47)。
 
 ## [未发布]
 
@@ -13,7 +13,9 @@
 
 - **首次部署初始化不再依赖人工记忆**：新增 `npm run db:init`，由 `postmigrate` 钩子在 `prisma migrate deploy` 后自动执行幂等 `prisma db seed`；运行镜像自带初始化所需源码，容器内无需再临时挂载 `src/` 与 `tsconfig.json`。README、云服务器安装指南和贡献指南的检查清单均把 seed 前置为首次启动/登录前的必做步骤。
 - **初始化缺口提前暴露**：生产进程启动时检查是否存在启用的系统超级管理员，缺失或数据库不可达时写明确错误日志；登录页同步显示初始化提示，不再以正常登录表单误导部署方。
-- **品牌定稿为 Kingknow**：界面、导出文件名、日历订阅、文档与示例配置的品牌文案统一替换。数据库函数名、证件盲索引与桌面取件的派生标签属于不可逆标识，保持原值；GitHub 历史发布链接和既有公告保留原仓库路径，避免链接失效。
+- **修复 Next.js 16 筛选参数失效**：制度规范、律所文书、管理后台审计页的 `searchParams` 改为 Promise 并 `await`，避免筛选条件被忽略。
+- **安装指南支持 Nginx 方案**：新增 `deploy/nginx/kingknow.conf.example`（HTTP→HTTPS、WebSocket、32MB 上传上限），安装指南第十一节给出 Caddy 与 Nginx 两套可选 HTTPS 入口及证书续期步骤。
+- **品牌定稿为 Kingknow**：界面、导出文件名、日历订阅、文档与示例配置的品牌文案统一替换；PNG 字标、SVG 字标、方形标志、单色标志、去背符号与 favicon 均按用户提供的 Kingknow 企业 logo 重画，正式资产文件名改为 `kingknow-*`；删除 `public/` 下 36 个无引用的旧企业标志探索稿（SVG/PNG 各 18 个）；发布链接统一改到 `kingjohnchen/Kingknow-Lawyer`；CI 的数据库/账号/管理员邮箱同步改为 `kingknow`（经用户明确授权）。经用户确认现有部署数据可丢弃后，证件盲索引与桌面取件令牌的 HMAC 域分隔标签改为 `kingknow:*`，数据库触发器函数改为 `kingknow_*`；旧盲索引/令牌失效，旧库不可直接迁移，必须重建数据库后全新安装。
 
 ## [2.0.1] - 2026-09-21
 
@@ -118,7 +120,7 @@
 
 ## [2.0.0-rc.1] - 2026-09-21
 
-历史候选版见[RC1 发布记录](https://github.com/lawflow-boop/LawLink/releases/tag/v2.0.0-rc.1)。其升级与守卫缺口已在 2.0.0 解决，历史标签保留不变。
+历史候选版见[RC1 发布记录](https://github.com/kingjohnchen/Kingknow-Lawyer/releases/tag/v2.0.0-rc.1)。其升级与守卫缺口已在 2.0.0 解决，历史标签保留不变。
 
 ## [1.3.2] - 2026-09-13
 

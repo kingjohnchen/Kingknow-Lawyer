@@ -98,16 +98,16 @@ Kingknow 面向独立律师、小团队和小型律所，采用 MIT 协议，开
 3. `npx prisma migrate resolve --applied 20260921000004_archive_borrow`
 4. `npx prisma migrate deploy`，随后检查迁移状态。
 
-完整命令、前提及历史财务处理请见[升级指南](https://github.com/lawflow-boop/LawLink/blob/v2.0.0/docs/RELEASE-GUIDE-v1.3.md)。**已有 RC1 新库不重复执行 1.3.x 增量 SQL**，按[2.0 使用指南](https://github.com/lawflow-boop/LawLink/blob/v2.0.0/docs/RELEASE-GUIDE-v2.md)处理。1.0–1.2 不在此次增量升级实测范围内。
+完整命令、前提及历史财务处理请见[升级指南](https://github.com/kingjohnchen/Kingknow-Lawyer/blob/v2.0.0/docs/RELEASE-GUIDE-v1.3.md)。**已有 RC1 新库不重复执行 1.3.x 增量 SQL**，按[2.0 使用指南](https://github.com/kingjohnchen/Kingknow-Lawyer/blob/v2.0.0/docs/RELEASE-GUIDE-v2.md)处理。1.0–1.2 不在此次增量升级实测范围内。
 
 ## 验证与已知限制
 
-独立发布副本：**775 项测试、lint、typecheck、生产构建全部通过**。空库迁移、1.3.2 合成数据升级、审计防删及空白初始化已复测；业务全流程实测依据本轮验收记录，见[验证记录](https://github.com/lawflow-boop/LawLink/blob/v2.0.0/docs/RELEASE-VALIDATION-v2.0.0.md)。
+独立发布副本：**775 项测试、lint、typecheck、生产构建全部通过**。空库迁移、1.3.2 合成数据升级、审计防删及空白初始化已复测；业务全流程实测依据本轮验收记录，见[验证记录](https://github.com/kingjohnchen/Kingknow-Lawyer/blob/v2.0.0/docs/RELEASE-VALIDATION-v2.0.0.md)。
 
 本版未覆盖多用户并发实测、OCR 可信度完整评估、全部法院短信平台兼容性及借阅到期真实时间等待验证。短信来源逐页定位、开庭改期更正及环节归类等仍有完善空间；不将自动测试通过等同于这些范围已验收。提醒按单体单进程部署，多实例协调未完成。
 
-- [安装说明](https://github.com/lawflow-boop/LawLink/blob/v2.0.0/README.md)
-- [详细 CHANGELOG](https://github.com/lawflow-boop/LawLink/blob/v2.0.0/CHANGELOG.md)
-- [与 RC1 的代码比较](https://github.com/lawflow-boop/LawLink/compare/v2.0.0-rc.1...v2.0.0)
+- [安装说明](https://github.com/kingjohnchen/Kingknow-Lawyer/blob/v2.0.0/README.md)
+- [详细 CHANGELOG](https://github.com/kingjohnchen/Kingknow-Lawyer/blob/v2.0.0/CHANGELOG.md)
+- [与 RC1 的代码比较](https://github.com/kingjohnchen/Kingknow-Lawyer/compare/v2.0.0-rc.1...v2.0.0)
 
-欢迎通过 Issues 提交可复现问题，请先脱敏案件及个人信息。安全漏洞依 [Security Policy](https://github.com/lawflow-boop/LawLink/blob/v2.0.0/SECURITY.md) 私下报告。
+欢迎通过 Issues 提交可复现问题，请先脱敏案件及个人信息。安全漏洞依 [Security Policy](https://github.com/kingjohnchen/Kingknow-Lawyer/blob/v2.0.0/SECURITY.md) 私下报告。
