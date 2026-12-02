@@ -17,7 +17,7 @@ describe("图像水印（sharp）", () => {
     const base = await sharp({
       create: { width: 400, height: 300, channels: 3, background: "#ffffff" }
     }).png().toBuffer();
-    const marked = await watermarkImage({ buf: base, text: "LawLink download by YeSen 2026-09-13" });
+    const marked = await watermarkImage({ buf: base, text: "Kingknow download by YeSen 2026-09-13" });
     expect(marked).not.toBeNull();
     expect(marked!.length).toBeGreaterThan(base.length);
     const meta = await sharp(marked!).metadata();

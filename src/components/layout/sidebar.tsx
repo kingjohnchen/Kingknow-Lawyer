@@ -2,7 +2,7 @@
 
 /**
  * 墨案侧栏（docs/mockup/v4 02–10 页 .sidebar）：
- * 品牌（律所名 + LawLink）/ 工作区·业务·知识·资料 四段导航（带计数）/ 底部用户卡。
+ * 品牌（律所名 + Kingknow）/ 工作区·业务·知识·资料 四段导航（带计数）/ 底部用户卡。
  * 计数经 getNavCounts 按当前账号权限异步获取，失败不显示；路由切换后刷新。
  */
 import { useEffect, useState } from "react";
@@ -110,7 +110,7 @@ export function NavContent({ firm, onOpenTools }: { firm: FirmBrand; onOpenTools
         <BrandMark logoDataUrl={firm.logoDataUrl} name={firm.name} />
         <div className="min-w-0">
           <div className="brand-name truncate text-[var(--t-primary)]">{firm.name}</div>
-          <div className="brand-sub truncate">{firm.subtitle || "LawLink 案件管理"}</div>
+          <div className="brand-sub truncate">{firm.subtitle || "Kingknow 案件管理"}</div>
         </div>
       </Link>
 

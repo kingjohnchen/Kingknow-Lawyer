@@ -36,9 +36,9 @@ export async function sendReminderEmail(input: {
   await transport.sendMail({
     from: process.env.MAIL_FROM,
     to: input.to,
-    subject: `LawLink 期限提醒（${input.userName}，共 ${input.lines.length} 项）`,
-    text: `${input.userName}，你好：\n\n以下事项临近或已到期：\n\n${body}\n\n—— LawLink 律师工作台（自动发送）\n`,
-    html: `<p>${input.userName}，你好：</p><p>以下事项临近或已到期：</p><ul>${input.lines.map(l => `<li>${l.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</li>`).join("")}</ul><p style="color:#888">—— LawLink 律师工作台（自动发送）</p>`
+    subject: `Kingknow 期限提醒（${input.userName}，共 ${input.lines.length} 项）`,
+    text: `${input.userName}，你好：\n\n以下事项临近或已到期：\n\n${body}\n\n—— Kingknow 律师工作台（自动发送）\n`,
+    html: `<p>${input.userName}，你好：</p><p>以下事项临近或已到期：</p><ul>${input.lines.map(l => `<li>${l.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</li>`).join("")}</ul><p style="color:#888">—— Kingknow 律师工作台（自动发送）</p>`
   });
   return { ok: true };
 }

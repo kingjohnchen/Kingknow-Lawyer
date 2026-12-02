@@ -1,4 +1,4 @@
-# LawLink 应用容器
+# Kingknow 应用容器
 # 多阶段构建：deps → builder → runner
 # 2026-11 阿里云部署复核：Alpine 3.24 移除 openssl1.1-compat 且 Prisma musl engine
 # 不稳定，三阶段统一改为 node:22-bookworm-slim + debian-openssl-3.0.x engine。
@@ -55,6 +55,11 @@ COPY --from=builder --chown=nextjs:nodejs /app/package.json ./package.json
 # 该文件还带 serverExternalPackages、serverActions 25MB 上传上限与安全响应头。
 COPY --from=builder --chown=nextjs:nodejs /app/next.config.mjs ./next.config.mjs
 COPY --from=builder --chown=nextjs:nodejs /app/prisma ./prisma
+# seed 的模板生成器引用 src/lib/...（经 tsconfig paths 解析）。npm run db:init 的
+# postmigrate 钩子在 runner 内直接跑 tsx，镜像需自带这些源码，不再临时挂载。
+COPY --from=builder --chown=nextjs:nodejs /app/src ./src
+COPY --from=builder --chown=nextjs:nodejs /app/tsconfig.json ./tsconfig.json
+COPY --from=builder --chown=nextjs:nodejs /app/next-env.d.ts ./next-env.d.ts
 # 备份脚本必须进镜像：cron job 通过 process.cwd()/scripts/backup.sh 调用。
 COPY --from=builder --chown=nextjs:nodejs /app/scripts ./scripts
 

@@ -72,7 +72,7 @@ export async function scanDueReminders(): Promise<DueReminderScanResult> {
     const shown = digestLines.slice(0, MAX_LINES);
     const more = digestLines.length - shown.length;
     const text = [
-      `LawLink 今日提醒（${digestLines.length} 条）`,
+      `Kingknow 今日提醒（${digestLines.length} 条）`,
       ...shown,
       ...(more > 0 ? [`… 另有 ${more} 条，详见系统通知`] : [])
     ].join("\n");

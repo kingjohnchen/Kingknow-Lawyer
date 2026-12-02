@@ -26,7 +26,7 @@ export async function GET() {
     return NextResponse.json({ error: "模板生成失败" }, { status: 500 });
   }
 
-  const filename = "lawlink-案件导入模板.xlsx";
+  const filename = "kingknow-案件导入模板.xlsx";
   const arr = buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer;
   return new NextResponse(arr, {
     status: 200,

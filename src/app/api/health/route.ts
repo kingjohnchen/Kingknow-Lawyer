@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 export function GET() {
   return NextResponse.json({
-    name: "LawLink",
+    name: "Kingknow",
     status: "ok",
     timestamp: new Date().toISOString()
   });

@@ -131,7 +131,7 @@ async function getFirmInfo(): Promise<{ name: string; address: string; phone: st
   });
   const dict = new Map(rows.map((r) => [r.key, (r.value as { value?: string })?.value ?? ""]));
   return {
-    name: dict.get(FIRM_NAME_KEY) || "LawLink 律师事务所",
+    name: dict.get(FIRM_NAME_KEY) || "Kingknow 律师事务所",
     address: dict.get(FIRM_ADDRESS_KEY) || "",
     phone: dict.get(FIRM_PHONE_KEY) || ""
   };

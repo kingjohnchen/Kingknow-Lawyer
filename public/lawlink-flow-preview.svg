@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-labelledby="title desc">
-  <title id="title">LawLink flow logo preview</title>
-  <desc id="desc">Preview sheet for a LawLink legal workflow route logo.</desc>
+  <title id="title">Kingknow flow logo preview</title>
+  <desc id="desc">Preview sheet for a Kingknow legal workflow route logo.</desc>
   <rect width="900" height="520" fill="#edf0f4"/>
   <rect x="42" y="40" width="816" height="440" rx="28" fill="#ffffff" stroke="#d8e1ea"/>
   <defs>
@@ -30,7 +30,7 @@
     font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif"
     font-size="78"
     font-weight="740"
-  >LawLink</text>
+  >Kingknow</text>
   <text
     x="409"
     y="274"

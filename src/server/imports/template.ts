@@ -27,7 +27,7 @@ const EXAMPLE: Record<string, string> = {
 
 export async function buildMatterImportTemplate(): Promise<Buffer> {
   const wb = new ExcelJS.Workbook();
-  wb.creator = "LawLink";
+  wb.creator = "Kingknow";
   wb.created = new Date();
 
   const sheet = wb.addWorksheet(IMPORT_SHEET_NAME);

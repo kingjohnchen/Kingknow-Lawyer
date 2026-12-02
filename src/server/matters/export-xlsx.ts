@@ -267,7 +267,7 @@ export async function buildMattersExportWorkbook(
   user: ExportUser
 ): Promise<{ buffer: Buffer; filename: string; total: number; tabLabel: string }> {
   const wb = new ExcelJS.Workbook();
-  wb.creator = "LawLink";
+  wb.creator = "Kingknow";
   wb.created = new Date();
 
   const total =
@@ -1005,7 +1005,7 @@ function polishSheet(sheet: ExcelJS.Worksheet, moneyColumnKeys: string[]) {
 }
 
 function buildFilename(tab: MattersExportTab) {
-  return `lawlink-matters-${TAB_FILE_KEY[tab]}-${formatDate(new Date())}.xlsx`;
+  return `kingknow-matters-${TAB_FILE_KEY[tab]}-${formatDate(new Date())}.xlsx`;
 }
 
 function sheetName(name: string) {

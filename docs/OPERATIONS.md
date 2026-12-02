@@ -1,4 +1,4 @@
-# LawLink 运维手册（部署者三件套）
+# Kingknow 运维手册（部署者三件套）
 
 > 依据《LawLink-改进分析报告-v5》P1 第 10 项：备份恢复演练、版本升级与回退、数据分级。面向自部署的律所运维者（可以是律师本人）。命令均以仓库根目录为工作目录。
 > 日期：2026-09-13
@@ -11,14 +11,14 @@
 
 ```bash
 ./scripts/backup.sh                # 备份到 ./backups/
-./scripts/backup.sh /mnt/nas/lawlink   # 备份到指定目录（建议异地/离线介质）
+./scripts/backup.sh /mnt/nas/kingknow   # 备份到指定目录（建议异地/离线介质）
 ```
 
 Docker Compose 部署时的等价命令（数据在容器卷里）：
 
 ```bash
 # 数据库逻辑备份
-docker compose exec -T db pg_dump -U lawlink -Fc lawlink > backups/db_$(date +%F).dump
+docker compose exec -T db pg_dump -U kingknow -Fc kingknow > backups/db_$(date +%F).dump
 
 # 附件卷备份（app_storage 卷）
 docker run --rm -v lawlink_app_storage:/data -v $(pwd)/backups:/backup alpine \
@@ -36,7 +36,7 @@ docker run --rm -v lawlink_app_storage:/data -v $(pwd)/backups:/backup alpine \
 docker compose up -d db
 
 # 2) 恢复数据库
-cat backups/db_2026-09-13.dump | docker compose exec -T db pg_restore -U lawlink -c -d lawlink
+cat backups/db_2026-09-13.dump | docker compose exec -T db pg_restore -U kingknow -c -d kingknow
 
 # 3) 恢复附件卷
 docker run --rm -v lawlink_app_storage:/data -v $(pwd)/backups:/backup alpine \

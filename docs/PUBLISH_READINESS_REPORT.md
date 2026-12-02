@@ -1,4 +1,4 @@
-# LawLink GitHub 发布前体检报告
+# Kingknow GitHub 发布前体检报告
 
 > **历史记录，非当前安全结论**：本报告原文记录早期公开准备过程（包含 2026-06-07 的产物及后来补记），没有连续覆盖后续提交。下方“当前”“已清零”“可以发布”等表述仅指原检查时点。v1.3.x 的使用边界见[本版说明](./RELEASE-GUIDE-v1.3.md)，v1.3.1 曾检出 9 个受影响生产依赖项，v1.3.2 已修复并重新审计，详见[SECURITY.md](../SECURITY.md#依赖审计状态)。不能把本报告当作当前上线或安全认证。
 
@@ -6,7 +6,7 @@
 
 ## 结论
 
-LawLink 已经具备公开仓库的主要门面材料，生产依赖安全审计已清零。当前可以按“当前文件快照”准备公开；剩余需要人工确认的是当前未提交改动范围，以及是否要整理 Git 历史。
+Kingknow 已经具备公开仓库的主要门面材料，生产依赖安全审计已清零。当前可以按“当前文件快照”准备公开；剩余需要人工确认的是当前未提交改动范围，以及是否要整理 Git 历史。
 
 当前判断：
 
@@ -52,7 +52,7 @@ LawLink 已经具备公开仓库的主要门面材料，生产依赖安全审计
 ### 发布辅助
 
 - `scripts/create-public-archive.sh`：生成公开源码压缩包，便于推送前人工抽查。
-- `dist/lawlink-public-source-20260607_000157.tar.gz`：本次验证生成的压缩包，位于被忽略的 `dist/`，不会进入 Git。
+- `dist/kingknow-public-source-20260607_000157.tar.gz`：本次验证生成的压缩包，位于被忽略的 `dist/`，不会进入 Git。
 
 ## 本次扫描结果
 
@@ -110,7 +110,7 @@ npm audit --omit=dev
 - `build`：通过。
 - `test:run`：17 个测试文件、135 个测试通过。
 - `npm audit --omit=dev`：0 vulnerabilities。
-- 本地登录页：`http://127.0.0.1:3000/login` 返回 `200 OK`，标题为 `登录 — LawLink`，监听进程 cwd 为 `/Users/yesen/Code/LawLink`。
+- 本地登录页：`http://127.0.0.1:3000/login` 返回 `200 OK`，标题为 `登录 — Kingknow`，监听进程 cwd 为 `/Users/yesen/Code/LawLink`。
 
 ## 发布阻塞项
 

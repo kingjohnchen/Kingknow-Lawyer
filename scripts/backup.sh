@@ -1,5 +1,5 @@
 #!/bin/bash
-# LawLink 数据库 + 文件存储备份脚本
+# Kingknow 数据库 + 文件存储备份脚本
 # 用法: ./scripts/backup.sh [/备份/目录]
 # 默认备份到 ./backups/
 
@@ -34,7 +34,7 @@ DB_PASS=$(echo "$DB_URL" | sed -E 's/.*:\/\/[^:]+:([^@]+)@.*/\1/')
 
 mkdir -p "$BACKUP_PATH"
 
-echo "=== LawLink 备份 ${TIMESTAMP} ==="
+echo "=== Kingknow 备份 ${TIMESTAMP} ==="
 echo "数据库: ${DB_NAME}@${DB_HOST}:${DB_PORT}"
 echo "存储目录: ${STORAGE_DIR}"
 echo ""

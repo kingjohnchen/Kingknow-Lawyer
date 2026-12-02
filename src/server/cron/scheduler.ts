@@ -5,7 +5,7 @@
  *
  * 限制：
  * - **仅在 next start（生产）下生效**。dev 模式不跑（避免开发时误推通知）。
- * - 不支持 serverless（Vercel Edge / Lambda）。LawLink 自部署场景默认是
+ * - 不支持 serverless（Vercel Edge / Lambda）。Kingknow 自部署场景默认是
  *   长驻 Node 进程，OK。
  * - 进程重启会重新注册定时作业；如果在触发时间点重启，可能错过本次。
  *

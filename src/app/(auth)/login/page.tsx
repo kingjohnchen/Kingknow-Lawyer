@@ -2,16 +2,21 @@ import { Metadata } from "next";
 import { Suspense } from "react";
 import { Loader2 } from "lucide-react";
 import { getFirmProfile } from "@/server/settings/firm-profile";
+import { checkBootstrapAdmin } from "@/server/bootstrap/admin";
 import { LoginForm } from "./login-form";
 
 export const metadata: Metadata = {
-  title: "登录 — LawLink"
+  title: "登录 — Kingknow"
 };
+
+// 初始化状态必须在每次请求时读取；构建期预渲染会把「未初始化」固化进静态页。
+export const dynamic = "force-dynamic";
 
 /** 墨案 01 效果图：左侧深墨品牌面板 + 右侧表单面板，全屏分栏 */
 export default async function LoginPage() {
   const profile = await getFirmProfile().catch(() => null);
-  const firmName = profile?.firmName && profile.firmName !== "LawLink" ? profile.firmName : null;
+  const firmName = profile?.firmName && profile.firmName !== "Kingknow" ? profile.firmName : null;
+  const bootstrap = await checkBootstrapAdmin();
 
   return (
     <div className="mo-login">
@@ -26,13 +31,13 @@ export default async function LoginPage() {
               </svg>
             </div>
             <div>
-              <div className="bp-name">LawLink</div>
+              <div className="bp-name">Kingknow</div>
               <div className="bp-sub">律所案件管理系统 · 自部署</div>
             </div>
           </div>
 
           <div className="bp-hero">
-            <div className="bp-eyebrow">LAWLINK · 案卷工作台</div>
+            <div className="bp-eyebrow">KINGKNOW · 案卷工作台</div>
             <h1 className="bp-title">
               让每一件案件，
               <br />
@@ -77,7 +82,19 @@ export default async function LoginPage() {
 
         <div className="form-panel">
           <div className="fp-body">
-            <h2 className="fp-title">登录 LawLink</h2>
+            {!bootstrap.initialized && (
+              <div className="fp-bootstrap-warning" role="alert">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+                  <path d="M12 3 2.5 20h19L12 3z" />
+                  <path d="M12 9v5M12 17.5h.01" />
+                </svg>
+                <div>
+                  <strong>系统尚未完成初始化</strong>
+                  <span>未检测到可用的系统管理员。请联系部署人员先完成数据库迁移与 seed 初始化，再尝试登录。</span>
+                </div>
+              </div>
+            )}
+            <h2 className="fp-title">登录 Kingknow</h2>
             <p className="fp-sub">使用你的工作账号进入本所工作台</p>
             <Suspense fallback={<LoginFallback />}>
               <LoginForm />

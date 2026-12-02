@@ -1,7 +1,7 @@
 /**
  * Storage provider abstraction.
  *
- * All file I/O in LawLink goes through this interface so that the backing
+ * All file I/O in Kingknow goes through this interface so that the backing
  * store can be swapped (local filesystem, S3, etc.) without touching
  * business logic.
  */

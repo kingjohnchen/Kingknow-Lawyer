@@ -13,7 +13,7 @@ async function samplePdf(): Promise<Buffer> {
 describe("下载水印（P1 §四）", () => {
   it("PDF 加水印：副本可解析、与原件字节不同、页数不变", async () => {
     const original = await samplePdf();
-    const marked = await watermarkPdf({ buf: original, text: "LawLink | Ye Sen | 2026-09-13 14:30" });
+    const marked = await watermarkPdf({ buf: original, text: "Kingknow | Ye Sen | 2026-09-13 14:30" });
     expect(marked).not.toBeNull();
     expect(marked!.length).toBeGreaterThan(0);
     expect(Buffer.compare(original, marked!)).not.toBe(0);
@@ -33,8 +33,8 @@ describe("下载水印（P1 §四）", () => {
   });
 
   it("水印行拼装：过滤空段、上海时刻到分钟（2026-09-20 时区收尾）", () => {
-    expect(watermarkLine({ firm: "LawLink", userName: "Ye", at: new Date("2026-09-13T06:30:00Z") }))
-      .toBe("LawLink | Ye | 2026-09-13 14:30");
+    expect(watermarkLine({ firm: "Kingknow", userName: "Ye", at: new Date("2026-09-13T06:30:00Z") }))
+      .toBe("Kingknow | Ye | 2026-09-13 14:30");
     expect(watermarkLine({})).toBe("");
   });
 });

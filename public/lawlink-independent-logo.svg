@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 168" role="img" aria-labelledby="title desc">
-  <title id="title">LawLink independent logo</title>
-  <desc id="desc">LawLink wordmark with a linked legal section mark.</desc>
+  <title id="title">Kingknow independent logo</title>
+  <desc id="desc">Kingknow wordmark with a linked legal section mark.</desc>
   <defs>
     <linearGradient id="tile" x1="16" y1="10" x2="82" y2="88" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#ffffff"/>
@@ -28,6 +28,6 @@
     font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif"
     font-size="66"
     font-weight="740"
-  >LawLink</text>
+  >Kingknow</text>
   <path d="M169 122h312" stroke="#007b7f" stroke-width="3.5" stroke-linecap="round" opacity="0.88"/>
 </svg>

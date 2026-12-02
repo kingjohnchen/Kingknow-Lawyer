@@ -37,8 +37,8 @@ describe("TOTP 核心（RFC 6238 / SHA-1）", () => {
   });
 
   it("otpauth URI 含 issuer/account/secret", () => {
-    const uri = otpauthUri({ secret: RFC_SECRET, account: "a@b.c", issuer: "LawLink" });
-    expect(uri.startsWith("otpauth://totp/LawLink%3Aa%40b.c?")).toBe(true);
+    const uri = otpauthUri({ secret: RFC_SECRET, account: "a@b.c", issuer: "Kingknow" });
+    expect(uri.startsWith("otpauth://totp/Kingknow%3Aa%40b.c?")).toBe(true);
     expect(uri).toContain(`secret=${RFC_SECRET}`);
   });
 });

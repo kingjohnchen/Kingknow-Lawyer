@@ -26,7 +26,7 @@ export function CalendarSubscriptionDialog() {
         <DialogHeader>
           <DialogTitle>订阅日历</DialogTitle>
           <DialogDescription>
-            在手机或电脑日历中查看 LawLink 日程。
+            在手机或电脑日历中查看 Kingknow 日程。
           </DialogDescription>
         </DialogHeader>
         <CalendarSubscriptionContent />

@@ -101,7 +101,7 @@ export function AdminShell({
           <Link href="/admin" className="brand no-underline hover:bg-[var(--bg-hover)]">
             <BrandMark name={firmName} />
             <div className="min-w-0">
-              <div className="brand-name truncate text-[var(--t-primary)]">LawLink 管理后台</div>
+              <div className="brand-name truncate text-[var(--t-primary)]">Kingknow 管理后台</div>
               <div className="brand-sub truncate">{firmName} · 组织 · 规则 · 接入 · 安全</div>
             </div>
           </Link>

@@ -1,5 +1,5 @@
 #!/bin/bash
-# LawLink 数据恢复脚本
+# Kingknow 数据恢复脚本
 # 用法: ./scripts/restore.sh <备份目录>
 # 例如: ./scripts/restore.sh ./backups/20260524_020000
 
@@ -34,7 +34,7 @@ DB_PASS=$(echo "$DB_URL" | sed -E 's/.*:\/\/[^:]+:([^@]+)@.*/\1/')
 DUMP_FILE="${BACKUP_PATH}/database.dump"
 STORAGE_FILE="${BACKUP_PATH}/storage.tar.gz"
 
-echo "=== LawLink 数据恢复 ==="
+echo "=== Kingknow 数据恢复 ==="
 echo "备份: ${BACKUP_PATH}"
 echo "目标数据库: ${DB_NAME}@${DB_HOST}:${DB_PORT}"
 echo ""

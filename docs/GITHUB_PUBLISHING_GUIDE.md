@@ -1,12 +1,12 @@
-# LawLink 第一次发布到 GitHub 操作手册
+# Kingknow 第一次发布到 GitHub 操作手册
 
-> 本文保留为首次建库教程。LawLink 已公开发布，现有仓库维护不要再次创建仓库或覆盖远端；按 [CHANGELOG](../CHANGELOG.md) 和[发布检查清单](./PUBLIC_RELEASE_CHECKLIST.md)核对当前版本，再提交明确范围的变更。下方“当前结论”属于首次发布背景。
+> 本文保留为首次建库教程。Kingknow 已公开发布，现有仓库维护不要再次创建仓库或覆盖远端；按 [CHANGELOG](../CHANGELOG.md) 和[发布检查清单](./PUBLIC_RELEASE_CHECKLIST.md)核对当前版本，再提交明确范围的变更。下方“当前结论”属于首次发布背景。
 
 这份手册面向第一次使用 GitHub 发布项目的人。它只覆盖公开源代码仓库，不包含生产部署。
 
 ## 当前结论
 
-LawLink 已具备公开仓库的基础材料：README、MIT License、`.env.example`、Dockerfile、docker-compose、发布检查清单和项目设计文档。
+Kingknow 已具备公开仓库的基础材料：README、MIT License、`.env.example`、Dockerfile、docker-compose、发布检查清单和项目设计文档。
 
 正式公开前还必须完成三件事：
 
@@ -16,7 +16,7 @@ LawLink 已具备公开仓库的基础材料：README、MIT License、`.env.exam
 
 ## GitHub 仓库建议填写内容
 
-- Repository name: `LawLink`
+- Repository name: `Kingknow`
 - Description: `Open-source, self-hosted case and project management system for small and mid-sized law firms.`
 - Visibility: `Public`
 - License: `MIT`
@@ -65,7 +65,7 @@ npm run build
 
 1. 登录 GitHub。
 2. 右上角点击 `+`，选择 `New repository`。
-3. 填写仓库名 `LawLink`。
+3. 填写仓库名 `Kingknow`。
 4. 选择 `Public`。
 5. 不要勾选自动创建 README、LICENSE、`.gitignore`，因为本地项目已经有这些文件。
 6. 创建仓库。
@@ -76,7 +76,7 @@ npm run build
 只有确认要公开后才执行：
 
 ```bash
-git remote add origin git@github.com:<your-account>/LawLink.git
+git remote add origin git@github.com:<your-account>/Kingknow.git
 git branch -M main
 git push -u origin main
 ```
@@ -84,7 +84,7 @@ git push -u origin main
 如果 GitHub 账号没有配置 SSH key，也可以使用 HTTPS 地址：
 
 ```bash
-git remote add origin https://github.com/<your-account>/LawLink.git
+git remote add origin https://github.com/<your-account>/Kingknow.git
 git branch -M main
 git push -u origin main
 ```
@@ -118,8 +118,8 @@ git push -u origin main
 
 短版：
 
-> LawLink 是一个开源、自部署的律师案件 / 项目管理系统，主要面向中小律所，也适用于独立律师和小团队自部署使用，覆盖收案登记、冲突检索、案件跟进、财务记录、结案归档和数据导出。
+> Kingknow 是一个开源、自部署的律师案件 / 项目管理系统，主要面向中小律所，也适用于独立律师和小团队自部署使用，覆盖收案登记、冲突检索、案件跟进、财务记录、结案归档和数据导出。
 
 长版：
 
-> LawLink is an open-source, self-hosted case and project management system primarily for small and mid-sized law firms, while still fitting solo lawyers and small teams that want to self-host their own practice workspace. It focuses on the everyday workflow from intake registration and conflict checks to matter management, finance records, archive review, and data export. The stack is Next.js, TypeScript, Prisma, PostgreSQL, shadcn/ui, and Docker Compose.
+> Kingknow is an open-source, self-hosted case and project management system primarily for small and mid-sized law firms, while still fitting solo lawyers and small teams that want to self-host their own practice workspace. It focuses on the everyday workflow from intake registration and conflict checks to matter management, finance records, archive review, and data export. The stack is Next.js, TypeScript, Prisma, PostgreSQL, shadcn/ui, and Docker Compose.

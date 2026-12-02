@@ -65,7 +65,7 @@ export function buildIcs(opts: {
   calendarName?: string;
   events: IcsEvent[];
 }): string {
-  const prodId = opts.prodId ?? "-//LawLink//ZH-CN";
+  const prodId = opts.prodId ?? "-//Kingknow//ZH-CN";
   const lines: string[] = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
@@ -80,7 +80,7 @@ export function buildIcs(opts: {
   const now = new Date();
   for (const ev of opts.events) {
     lines.push("BEGIN:VEVENT");
-    lines.push(`UID:${ev.uid}@lawlink.local`);
+    lines.push(`UID:${ev.uid}@kingknow.local`);
     lines.push(`DTSTAMP:${fmtUtc(now)}`);
     if (ev.allDay) {
       lines.push(`DTSTART;VALUE=DATE:${fmtDate(ev.start)}`);

@@ -8,7 +8,7 @@ beforeAll(() => {
 
 describe("crypto", () => {
   it("encryptBuffer + decryptBuffer roundtrip", () => {
-    const plain = Buffer.from("LawLink 文档加密测试 🔒");
+    const plain = Buffer.from("Kingknow 文档加密测试 🔒");
     const { ciphertext, iv, authTag } = encryptBuffer(plain);
     const restored = decryptBuffer(ciphertext, iv.toString("base64"), authTag.toString("base64"));
     expect(restored.toString()).toBe(plain.toString());

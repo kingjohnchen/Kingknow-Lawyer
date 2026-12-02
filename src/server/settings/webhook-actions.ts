@@ -56,7 +56,7 @@ export async function saveWebhookSettingsAction(input: z.infer<typeof saveSchema
 export async function sendTestWebhookAction() {
   const session = await requireManager();
   const result = await sendWebhookText(
-    `LawLink 测试消息：提醒推送配置成功（发起人：${session.user.name ?? session.user.email}）`
+    `Kingknow 测试消息：提醒推送配置成功（发起人：${session.user.name ?? session.user.email}）`
   );
   if (result.skipped) throw new ActionError("推送未启用或未配置机器人地址");
   if (!result.ok) throw new ActionError(`发送失败：${result.error ?? "未知错误"}`);

@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report a reproducible LawLink bug
+about: Report a reproducible Kingknow bug
 title: "[Bug] "
 labels: bug
 assignees: ""
@@ -27,7 +27,7 @@ assignees: ""
 - Node.js:
 - PostgreSQL:
 - Browser:
-- LawLink commit or version:
+- Kingknow commit or version:
 
 ## Logs or screenshots
 

@@ -63,7 +63,7 @@ export function WebhookSettingsCard({
       <p className="max-w-[760px] text-[12px] leading-5 text-muted-foreground">
         每日到期扫描发现新提醒时，向群机器人推送一条汇总（只含事项标题与案件编号，不含当事人详情）。
         在企业微信 / 钉钉群里添加「自定义机器人」，把 Webhook 地址粘贴到下方；
-        钉钉机器人建议用「自定义关键词」安全设置并填 <code className="font-mono">LawLink</code>。
+        钉钉机器人建议用「自定义关键词」安全设置并填 <code className="font-mono">Kingknow</code>。
       </p>
 
       <div className="mt-3 max-w-[760px] space-y-3">

@@ -1,6 +1,6 @@
-# Contributing to LawLink
+# Contributing to Kingknow
 
-感谢关注 LawLink。这个项目优先服务独立律师、小团队和小型律所的自部署案件管理场景。
+感谢关注 Kingknow。这个项目优先服务独立律师、小团队和小型律所的自部署案件管理场景。
 
 ## 先读规则
 
@@ -33,8 +33,7 @@ cp .env.example .env
 npm ci
 docker compose up -d db
 npm run prisma:generate
-npx prisma migrate deploy
-npx prisma db seed
+npm run db:init
 npm run dev
 ```
 

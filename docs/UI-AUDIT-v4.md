@@ -1,4 +1,4 @@
-# LawLink UI v4 现状审计
+# Kingknow UI v4 现状审计
 
 > 状态：审计结论，不是当前执行规范
 > 审计日期：2026-08-15
@@ -6,7 +6,7 @@
 
 ## 一、结论
 
-LawLink 不缺少页面，也不缺少视觉尝试。当前主要问题是：**v3.3 设计稿、全局 CSS、shadcn 原子组件和各业务页面之间没有形成同一套可执行的 UI 架构**。
+Kingknow 不缺少页面，也不缺少视觉尝试。当前主要问题是：**v3.3 设计稿、全局 CSS、shadcn 原子组件和各业务页面之间没有形成同一套可执行的 UI 架构**。
 
 因此，v4 不应继续逐页“换皮”，也不应让网站生成工具重写主仓库。正确路径是先建立页面母版和组件边界，再迁移四类代表性界面，最后按业务金线扩展。
 
@@ -28,7 +28,7 @@ LawLink 不缺少页面，也不缺少视觉尝试。当前主要问题是：**v
 
 #### 1. 原子组件规则与现状冲突
 
-`AGENTS.md` 规定 `src/components/ui/` 只放 shadcn CLI 生成的原子组件且不直接修改，但当前 `Button`、`Input`、`Select`、`Badge`、`Dialog`、`Sheet` 等已经承载大量 LawLink 定制样式。
+`AGENTS.md` 规定 `src/components/ui/` 只放 shadcn CLI 生成的原子组件且不直接修改，但当前 `Button`、`Input`、`Select`、`Badge`、`Dialog`、`Sheet` 等已经承载大量 Kingknow 定制样式。
 
 这不是单纯的代码洁癖问题。它导致：
 
@@ -36,7 +36,7 @@ LawLink 不缺少页面，也不缺少视觉尝试。当前主要问题是：**v
 - 页面为了纠正原子组件默认值，继续叠加局部 class；
 - 同一控件在不同页面出现不同圆角、间距和聚焦状态。
 
-建议在代码阶段开始前先修改 `AGENTS.md`：新增 `src/components/patterns/`，用于 LawLink 品牌化组合组件；`src/components/ui/` 回归原子组件职责。
+建议在代码阶段开始前先修改 `AGENTS.md`：新增 `src/components/patterns/`，用于 Kingknow 品牌化组合组件；`src/components/ui/` 回归原子组件职责。
 
 #### 2. 两套视觉语言仍然共存
 
@@ -172,4 +172,4 @@ v4 不应删减字段。建议保留单一连续表单，按“基本信息—�
 - 空状态、加载、错误、权限不足和长文本至少各检查一个代表场景；
 - 走通“登录—工作台—新建收案—冲突检索—转正式案件—案件跟进—财务—归档”金线；
 - 通过 lint、typecheck、Prisma 校验和生产构建；
-- 本地 3000 端口确属 LawLink，并完成真实浏览器检查。
+- 本地 3000 端口确属 Kingknow，并完成真实浏览器检查。

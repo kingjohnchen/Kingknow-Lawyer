@@ -1,8 +1,8 @@
-# Lawyer-mainstream
+# Kingknow
 
 **事有经纬，案有始终。**
 
-Lawyer-mainstream脱胎于LawLink 是面向小律所的开源、自部署案件 / 项目管理系统，使用自己的数据库和文件存储。
+Kingknow 是面向独立律师、小团队和小型律所的开源、自部署案件 / 项目管理系统，使用自己的数据库和文件存储。
 
 `收案登记 → 冲突检索 → 转正式案件 → 持续跟进 → 财务记录 → 结案归档 → 数据导出`
 
@@ -42,13 +42,22 @@ Lawyer-mainstream脱胎于LawLink 是面向小律所的开源、自部署案件 
 - **首次登录**：先设置独立账号、岗位、团队、审批权限和归档制度。完整步骤见[首次配置清单](./docs/RELEASE-GUIDE-v2.md#首次登录后的配置顺序)。
 - **版本选择**：部署固定版本标签。`main` 可能继续演进，不能以今天的分支内容推断旧标签包含的功能。
 
+### 首次部署检查清单
+
+1. 复制 `.env.example` 为 `.env`，填入数据库账号、`NEXTAUTH_SECRET`、`STORAGE_ENCRYPTION_KEY` 和 `SEED_ADMIN_*`（两个密钥分别生成，示例口令仅用于本地试用）。
+2. **先执行 `npm run db:init`**（容器部署为 `docker compose run --rm app npm run db:init`）：该命令依次执行 `prisma migrate deploy` 与幂等的 `prisma db seed`，必须在应用首次启动、首次登录之前完成。`seed` 已挂到 `postmigrate` 钩子，但只有走 `npm run migrate` / `npm run db:init` 才会触发；直接执行 `npx prisma migrate deploy` 不会自动初始化。
+3. 启动后访问 `http://localhost:3000/api/health`，应返回 `status: ok`。若登录页显示「系统尚未完成初始化」，说明未发现可用的系统超级管理员，请回到第 2 步并检查应用启动日志。
+4. 用 `SEED_ADMIN_EMAIL` 登录后立即修改初始密码，再配置岗位、审批、归档制度和备份。
+
+生产环境仍按[安装指南](./docs/CLOUD-SERVER-INSTALLATION-GUIDE.md)配置 HTTPS、端口绑定和异地备份；基础 Compose 文件是开发起点，不是完成生产配置的一键部署。
+
 ## 本地开发与试用
 
 准备 Node.js 22（与仓库 CI 和容器版本一致）及 PostgreSQL 16。下列命令用于全新的本地试用环境；已有数据库先阅读升级说明。
 
 ```bash
 git clone --branch v2.0.0 --depth 1 https://github.com/lawflow-boop/LawLink.git
-cd LawLink
+cd Kingknow
 cp .env.example .env
 ```
 
@@ -65,12 +74,11 @@ openssl rand -base64 32
 docker compose up -d db
 npm ci
 npm run prisma:generate
-npx prisma migrate deploy
-npx prisma db seed
+npm run db:init
 npm run dev
 ```
 
-打开 [本地登录页](http://localhost:3000/login)，用首次 seed 时设置的账号登录。模板中的 `admin@lawlink.local` / `ChangeMe!2026` 仅供本地试用；公开部署前须更换。已有账号不会因修改 `.env` 或重跑 seed 而改密码；不要用清空数据库的方式处理忘记密码。
+`npm run db:init` 可重复执行：seed 全部使用幂等 upsert，不会重置已有管理员密码。打开 [本地登录页](http://localhost:3000/login)，用首次 seed 时设置的账号登录。模板中的 `admin@kingknow.local` / `ChangeMe!2026` 仅供本地试用；公开部署前须更换。已有账号不会因修改 `.env` 或重跑 seed 而改密码；不要用清空数据库的方式处理忘记密码。
 
 个人资料与登录安全位于 `/settings/profile`。开发使用 `.next-dev`，生产构建使用 `.next-build`。
 
@@ -110,7 +118,7 @@ Next.js 16 / React 19 / TypeScript；shadcn/ui、Tailwind CSS、Framer Motion；
 
 ## 协议与使用边界
 
-[MIT](./LICENSE) — 可使用、修改和商用。LawLink 是通用案件管理软件，不提供法律意见，不替代律师的专业判断。部署方应结合自己的数据与使用场景评估保密、个人信息保护及档案管理要求。
+[MIT](./LICENSE) — 可使用、修改和商用。Kingknow 是通用案件管理软件，不提供法律意见，不替代律师的专业判断。部署方应结合自己的数据与使用场景评估保密、个人信息保护及档案管理要求。
 
 ### 公开版的数据范围
 

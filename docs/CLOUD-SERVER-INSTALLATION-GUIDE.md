@@ -1,6 +1,6 @@
-# LawLink 云服务器安装指南（技术小白版）
+# Kingknow 云服务器安装指南（技术小白版）
 
-> 适用版本：LawLink `v2.0.0`
+> 适用版本：Kingknow `v2.0.0`
 >
 > 版本说明核对日期：2026-09-21
 >
@@ -14,11 +14,11 @@
 
 ## 部署方案
 
-如果准备存放真实案件材料，建议购买 **4 核 CPU、8 GB 内存、100 GB SSD、10 Mbps 或以上带宽**的云服务器，并准备一个单独的二级域名，例如 `law.example.com`。系统选择 Ubuntu Server 24.04 LTS，使用 Docker Compose 运行 LawLink 和 PostgreSQL，再用 Caddy 自动配置 HTTPS。资源表为经验估算，不构成容量或稳定性承诺。
+如果准备存放真实案件材料，建议购买 **4 核 CPU、8 GB 内存、100 GB SSD、10 Mbps 或以上带宽**的云服务器，并准备一个单独的二级域名，例如 `law.example.com`。系统选择 Ubuntu Server 24.04 LTS，使用 Docker Compose 运行 Kingknow 和 PostgreSQL，再用 Caddy 自动配置 HTTPS。资源表为经验估算，不构成容量或稳定性承诺。
 
-不建议把 2 核 2 GB 的低配服务器用于正式环境；首次构建 LawLink 时可能内存不足。2 核 4 GB、50 GB SSD 只适合 1—3 人短期试用。附件较多时，磁盘容量应优先增加。
+不建议把 2 核 2 GB 的低配服务器用于正式环境；首次构建 Kingknow 时可能内存不足。2 核 4 GB、50 GB SSD 只适合 1—3 人短期试用。附件较多时，磁盘容量应优先增加。
 
-LawLink 当前仍属于早期版本。正式导入真实案件前，至少要完成以下四件事：
+Kingknow 当前仍属于早期版本。正式导入真实案件前，至少要完成以下四件事：
 
 - 浏览器地址栏显示 HTTPS 和锁形标志；
 - `3000`、`5432` 端口不能从公网直接访问；
@@ -31,7 +31,7 @@ LawLink 当前仍属于早期版本。正式导入真实案件前，至少要完
 
 安装完成后的访问路径如下：
 
-`律师的浏览器 → HTTPS 域名 → Caddy 安全入口 → LawLink → PostgreSQL 数据库 / 加密附件`
+`律师的浏览器 → HTTPS 域名 → Caddy 安全入口 → Kingknow → PostgreSQL 数据库 / 加密附件`
 
 日常使用时，律师只需要在浏览器打开自己的域名，不需要接触服务器命令。服务器命令主要在首次安装、备份和版本更新时使用。新版本的权限及首次配置步骤见[本版使用与升级说明](./RELEASE-GUIDE-v2.md)。
 
@@ -64,11 +64,11 @@ Ubuntu 24.04 LTS 的标准安全维护期到 2029 年，且在 Docker 官方支�
 |---:|---|---|
 | 22 | 服务器管理 | 最好只允许管理员固定 IP；没有固定 IP 时可暂时开放，安装后再收紧 |
 | 80 | 申请证书、自动跳转 HTTPS | 所有人 |
-| 443 | 律师通过 HTTPS 使用 LawLink | 所有人 |
+| 443 | 律师通过 HTTPS 使用 Kingknow | 所有人 |
 
 不要开放：
 
-- `3000`：LawLink 内部应用端口；
+- `3000`：Kingknow 内部应用端口；
 - `5432`：PostgreSQL 数据库端口；
 - 其他没有明确用途的端口。
 
@@ -159,15 +159,15 @@ sudo systemctl is-active docker
 
 成功标准：前两行能显示版本号，最后一行显示 `active`。Docker Compose 应为 `2.24.4` 或更高版本。
 
-## 七、下载固定版本的 LawLink
+## 七、下载固定版本的 Kingknow
 
 不要直接把持续变化的 `main` 分支用于真实案件。本指南对照 `v2.0.0` 的源码编排，评估时固定安装该版本：
 
 ```bash
-sudo mkdir -p /opt/lawlink
-sudo chown -R "$(id -un)":"$(id -gn)" /opt/lawlink
-git clone --branch v2.0.0 --depth 1 https://github.com/lawflow-boop/LawLink.git /opt/lawlink
-cd /opt/lawlink
+sudo mkdir -p /opt/kingknow
+sudo chown -R "$(id -un)":"$(id -gn)" /opt/kingknow
+git clone --branch v2.0.0 --depth 1 https://github.com/lawflow-boop/LawLink.git /opt/kingknow
+cd /opt/kingknow
 ```
 
 检查：
@@ -189,7 +189,7 @@ v2.0.0
 先复制模板：
 
 ```bash
-cd /opt/lawlink
+cd /opt/kingknow
 cp .env.example .env
 chmod 600 .env
 ```
@@ -229,10 +229,10 @@ nano .env
 把以下项目改成真实值。`YOUR_DOMAIN` 换成自己的域名；`DATABASE_PASSWORD` 在两处使用同一个刚生成的数据库密码：
 
 ```dotenv
-DATABASE_URL="postgresql://lawlink:DATABASE_PASSWORD@127.0.0.1:5432/lawlink?schema=public"
+DATABASE_URL="postgresql://kingknow:DATABASE_PASSWORD@127.0.0.1:5432/kingknow?schema=public"
 
-POSTGRES_DB=lawlink
-POSTGRES_USER=lawlink
+POSTGRES_DB=kingknow
+POSTGRES_USER=kingknow
 POSTGRES_PASSWORD=DATABASE_PASSWORD
 POSTGRES_PORT=5432
 
@@ -294,19 +294,19 @@ app
 
 如果出现 `unknown tag !override`，说明 Docker Compose 太旧，应回到第六步安装官方最新版，不要删掉 `!override` 继续运行。
 
-## 九、启动数据库、初始化并启动 LawLink
+## 九、启动数据库、初始化并启动 Kingknow
 
 ### 1. 先启动数据库
 
 ```bash
-cd /opt/lawlink
+cd /opt/kingknow
 sudo docker compose up -d db
 sudo docker compose ps
 ```
 
-成功标准：`lawlink-db` 状态最终显示 `healthy`。如果刚启动时显示 `starting`，等待 10 秒后再执行一次 `sudo docker compose ps`。
+成功标准：`kingknow-db` 状态最终显示 `healthy`。如果刚启动时显示 `starting`，等待 10 秒后再执行一次 `sudo docker compose ps`。
 
-### 2. 构建 LawLink 应用
+### 2. 构建 Kingknow 应用
 
 ```bash
 sudo docker compose build app
@@ -316,28 +316,17 @@ sudo docker compose build app
 
 如果出现 `Killed`、`out of memory` 或构建突然中止，通常是内存不足。优先升级到 8 GB 内存；不要通过删除校验或修改项目代码绕过构建。
 
-### 3. 创建数据库表
+### 3. 创建数据库表并初始化基础数据（一次完成）
 
 ```bash
-sudo docker compose run --rm app npx prisma migrate deploy
+sudo docker compose run --rm app npm run db:init
 ```
 
-成功标准：看到迁移已经应用完成，且没有红色错误。
+该命令先执行 `prisma migrate deploy`，再由 `postmigrate` 钩子自动执行 `prisma db seed`（幂等，重复运行不会重置已有管理员密码）。**必须在首次启动应用、首次登录之前完成**。此前需要临时挂载 `src/` / `tsconfig.json` 的步骤已取消，运行镜像自带初始化所需源码。
 
-### 4. 创建初始管理员和基础数据
+成功标准：看到迁移已应用完成，最后显示 `Seed 完成`，且没有红色错误。
 
-当前运行镜像不含 `src/`，但 seed 的模板生成器依赖这些源码；须临时只读挂载与镜像同标签的 `src/` 和 `tsconfig.json`。直接运行旧版的 `app npx prisma db seed` 命令会缺少模块。下面挂载仅用于初始化，日常应用仍运行构建产物。
-
-```bash
-sudo docker compose run --rm \
-  -v "$PWD/src:/app/src:ro" \
-  -v "$PWD/tsconfig.json:/app/tsconfig.json:ro" \
-  app npx prisma db seed
-```
-
-成功标准：最后显示 `Seed 完成`。这一步只负责第一次初始化；以后重复执行 seed 不会把已有管理员密码重置为 `.env` 里的值。
-
-### 5. 启动完整系统
+### 4. 启动完整系统
 
 ```bash
 sudo docker compose up -d
@@ -346,11 +335,11 @@ sudo docker compose ps
 
 成功标准：
 
-- `lawlink-db` 为 `healthy`；
-- `lawlink-app` 为 `Up`；
+- `kingknow-db` 为 `healthy`；
+- `kingknow-app` 为 `Up`；
 - 没有容器反复 `Restarting`。
 
-### 6. 在服务器内部做第一次健康检查
+### 5. 在服务器内部做第一次健康检查
 
 ```bash
 curl -fsS http://127.0.0.1:3000/api/health
@@ -359,14 +348,14 @@ curl -fsS http://127.0.0.1:3000/api/health
 应返回类似（只证明进程能响应，不检查数据库、权限或备份）：
 
 ```json
-{"name":"LawLink","status":"ok","timestamp":"..."}
+{"name":"Kingknow","status":"ok","timestamp":"..."}
 ```
 
 再检查两个内部端口是否只绑定到本机：
 
 ```bash
-sudo docker port lawlink-app 3000
-sudo docker port lawlink-db 5432
+sudo docker port kingknow-app 3000
+sudo docker port kingknow-db 5432
 ```
 
 成功时应分别显示 `127.0.0.1:3000` 和 `127.0.0.1:5432`。如果显示 `0.0.0.0`，立即停止，不要继续开放真实数据。
@@ -442,12 +431,12 @@ https://YOUR_DOMAIN/login
 
 成功标准：
 
-- 能看到 LawLink 登录页；
+- 能看到 Kingknow 登录页；
 - 地址以 `https://` 开头；
 - 浏览器没有“不安全”或证书警告；
 - 直接打开 `http://YOUR_DOMAIN` 会自动跳到 HTTPS。
 
-如果能通过 `http://服务器IP:3000` 从公网打开 LawLink，说明端口保护没有生效，应立即检查第八、九节。
+如果能通过 `http://服务器IP:3000` 从公网打开 Kingknow，说明端口保护没有生效，应立即检查第八、九节。
 
 ## 十二、第一次登录后必须完成的设置
 
@@ -468,7 +457,7 @@ https://YOUR_DOMAIN/login
 
 ## 十三、第一次备份：数据库、附件和密钥缺一不可
 
-LawLink 的完整恢复至少需要三部分：
+Kingknow 的完整恢复至少需要三部分：
 
 - PostgreSQL 数据库；
 - `app_storage` 中的加密附件；
@@ -481,38 +470,38 @@ LawLink 的完整恢复至少需要三部分：
 在服务器执行：
 
 ```bash
-cd /opt/lawlink
-LAWLINK_BACKUP_DIR="$HOME/lawlink-backups/$(date +%Y%m%d_%H%M%S)"
-mkdir -p "$LAWLINK_BACKUP_DIR"
+cd /opt/kingknow
+KINGKNOW_BACKUP_DIR="$HOME/kingknow-backups/$(date +%Y%m%d_%H%M%S)"
+mkdir -p "$KINGKNOW_BACKUP_DIR"
 ```
 
 备份数据库：
 
 ```bash
-sudo docker compose exec -T db sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" --format=custom --compress=6' > "$LAWLINK_BACKUP_DIR/database.dump"
+sudo docker compose exec -T db sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" --format=custom --compress=6' > "$KINGKNOW_BACKUP_DIR/database.dump"
 ```
 
 备份附件：
 
 ```bash
-sudo docker compose exec -T app tar -czf - -C /app/storage . > "$LAWLINK_BACKUP_DIR/storage.tar.gz"
+sudo docker compose exec -T app tar -czf - -C /app/storage . > "$KINGKNOW_BACKUP_DIR/storage.tar.gz"
 ```
 
 备份密钥配置并限制读取权限：
 
 ```bash
-cp .env "$LAWLINK_BACKUP_DIR/lawlink.env"
-chmod 600 "$LAWLINK_BACKUP_DIR/lawlink.env"
+cp .env "$KINGKNOW_BACKUP_DIR/kingknow.env"
+chmod 600 "$KINGKNOW_BACKUP_DIR/kingknow.env"
 ```
 
 生成校验值：
 
 ```bash
-sha256sum "$LAWLINK_BACKUP_DIR/database.dump" "$LAWLINK_BACKUP_DIR/storage.tar.gz" "$LAWLINK_BACKUP_DIR/lawlink.env" > "$LAWLINK_BACKUP_DIR/SHA256SUMS"
-ls -lh "$LAWLINK_BACKUP_DIR"
+sha256sum "$KINGKNOW_BACKUP_DIR/database.dump" "$KINGKNOW_BACKUP_DIR/storage.tar.gz" "$KINGKNOW_BACKUP_DIR/kingknow.env" > "$KINGKNOW_BACKUP_DIR/SHA256SUMS"
+ls -lh "$KINGKNOW_BACKUP_DIR"
 ```
 
-成功标准：`database.dump`、`storage.tar.gz`、`lawlink.env` 和 `SHA256SUMS` 都存在，前三个文件大小都不是 0。
+成功标准：`database.dump`、`storage.tar.gz`、`kingknow.env` 和 `SHA256SUMS` 都存在，前三个文件大小都不是 0。
 
 接下来必须把整个备份目录复制到服务器以外的加密存储，例如另一云账号的对象存储、NAS 的加密备份或加密移动硬盘。仅保存在同一台服务器上不算真正备份。
 
@@ -531,7 +520,7 @@ ls -lh "$LAWLINK_BACKUP_DIR"
 每周或发现访问异常时执行：
 
 ```bash
-cd /opt/lawlink
+cd /opt/kingknow
 sudo docker compose ps
 df -h
 sudo systemctl is-active caddy
@@ -540,8 +529,8 @@ curl -fsS https://YOUR_DOMAIN/api/health
 
 重点看：
 
-- `lawlink-db` 是否 `healthy`；
-- `lawlink-app` 是否 `Up`；
+- `kingknow-db` 是否 `healthy`；
+- `kingknow-app` 是否 `Up`；
 - 系统盘使用率是否低于 80%；
 - Caddy 是否 `active`；
 - 健康接口是否返回 `status: ok`。
@@ -555,7 +544,7 @@ sudo apt upgrade -y
 
 更新后如果系统要求重启，先确认最新备份可用，再在无人使用时重启服务器。
 
-## 十五、升级 LawLink
+## 十五、升级 Kingknow
 
 先备份数据库、附件和密钥，停止业务写入，并在隔离副本演练。[1.3.x 升级指南](./RELEASE-GUIDE-v1.3.md)规定：增量 SQL → 标记 0_init → 标记 archive_borrow 的完整迁移目录名 → deploy。仅更新代码或只做基线标记均不能完成升级。RC1 用户须先核对已应用迁移，不得套用 1.3.x 增量脚本。
 
@@ -565,17 +554,17 @@ sudo apt upgrade -y
 
 ### 1. 浏览器显示 502 Bad Gateway
 
-含义：Caddy 正常，但 LawLink 应用没有正常响应。
+含义：Caddy 正常，但 Kingknow 应用没有正常响应。
 
 ```bash
-cd /opt/lawlink
+cd /opt/kingknow
 sudo docker compose ps
 sudo docker compose logs --tail 100 app
 ```
 
 先记录最后一屏错误，不要删除容器或数据卷。
 
-### 2. `lawlink-db` 一直不是 healthy
+### 2. `kingknow-db` 一直不是 healthy
 
 ```bash
 sudo docker compose logs --tail 100 db
@@ -601,7 +590,7 @@ sudo journalctl -u caddy --no-pager -n 100
 
 ### 4. 初始管理员无法登录
 
-确认 seed 是否成功执行，并核对 `.env` 中的 `SEED_ADMIN_EMAIL`。seed 使用 `upsert`，再次运行不会修改已经存在的管理员密码，因此不能把“重跑 seed”当作重置密码方法。
+若登录页显示「系统尚未完成初始化」，说明数据库里没有启用的系统超级管理员；请回到第九节第 3 步执行 `npm run db:init`，并查看应用启动日志中的初始化检查错误。能打开登录页不等于已完成初始化。确认 seed 是否成功执行，并核对 `.env` 中的 `SEED_ADMIN_EMAIL`。seed 使用 `upsert`，再次运行不会修改已经存在的管理员密码，因此不能把“重跑 seed”当作重置密码方法。
 
 ### 5. 构建时出现 Killed 或内存不足
 
@@ -626,7 +615,7 @@ sudo docker system df
 docker compose down -v
 docker volume rm ...
 docker system prune --volumes
-rm -rf /opt/lawlink
+rm -rf /opt/kingknow
 ```
 
 其中 `-v`、`volume rm`、`--volumes` 都可能删除数据库或附件。遇到问题时，优先保存日志和备份，不要以“删除重装”作为第一反应。
@@ -635,6 +624,8 @@ rm -rf /opt/lawlink
 
 以下项目是环境验收的一部分，仍须先处理本页开头列明的依赖安全风险：
 
+- [ ] **已执行 `npm run db:init`**（容器内为 `sudo docker compose run --rm app npm run db:init`），在 `migrate deploy` 之后、首次启动/登录之前完成 seed 初始化；
+- [ ] 登录页未显示「系统尚未完成初始化」，启动日志无初始化检查错误；
 - [ ] 使用 Ubuntu Server 24.04 LTS 64 位；
 - [ ] 服务器配置至少达到计划使用规模；
 - [ ] 安全组只开放必要的 22、80、443；
@@ -655,7 +646,7 @@ rm -rf /opt/lawlink
 
 ## 十九、官方参考资料
 
-- [LawLink GitHub 仓库](https://github.com/lawflow-boop/LawLink)
+- [Kingknow GitHub 仓库](https://github.com/lawflow-boop/LawLink)
 - [Ubuntu 24.04 LTS 发布说明与支持期](https://documentation.ubuntu.com/release-notes/24.04/)
 - [Docker Engine：Ubuntu 官方安装方法](https://docs.docker.com/engine/install/ubuntu/)
 - [Docker 端口发布与本机绑定说明](https://docs.docker.com/engine/network/port-publishing/)
@@ -667,6 +658,6 @@ rm -rf /opt/lawlink
 
 ---
 
-文档维护提示：LawLink 发布新标签、数据库初始化方式、Compose 文件或环境变量发生变化时，应先更新本指南，再调整对外安装实践。
+文档维护提示：Kingknow 发布新标签、数据库初始化方式、Compose 文件或环境变量发生变化时，应先更新本指南，再调整对外安装实践。
 
 公开版全新安装的案件、客户及财务业务列表为空，管理员和基础字典/模板属于必要初始化配置。不要从开发环境复制模拟案件数据库或附件作为公开安装包。

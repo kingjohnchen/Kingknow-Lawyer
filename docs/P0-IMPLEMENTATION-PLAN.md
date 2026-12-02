@@ -1,4 +1,4 @@
-# LawLink P0 底线补强实施方案
+# Kingknow P0 底线补强实施方案
 
 > 依据：《LawLink-改进分析报告-v5-20260913.docx》表 7-1。本文是 P0 八项的逐项实施方案：已完成项记录实现细节，待实施项给出设计、Schema 需求与验收标准。
 > 红线提醒：标注【需迁移】的项目，SQL 以 `prisma migrate dev --create-only` 生成后展示给叶森，批准后才执行。本文所列 SQL 仅为草案示意。

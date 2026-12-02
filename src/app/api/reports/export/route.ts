@@ -49,7 +49,7 @@ export async function GET(req: Request) {
   });
 
   const startTag = shDayKey(period.start);
-  const filename = `lawlink-report-${periodKey}-${startTag}.xlsx`;
+  const filename = `kingknow-report-${periodKey}-${startTag}.xlsx`;
   const arr = buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer;
   return new NextResponse(arr, {
     status: 200,

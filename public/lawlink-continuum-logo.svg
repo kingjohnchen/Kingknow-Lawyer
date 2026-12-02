@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 168" role="img" aria-labelledby="title desc">
-  <title id="title">LawLink continuum logo</title>
-  <desc id="desc">LawLink wordmark with a continuous legal-work route forming an integrated link mark.</desc>
+  <title id="title">Kingknow continuum logo</title>
+  <desc id="desc">Kingknow wordmark with a continuous legal-work route forming an integrated link mark.</desc>
   <defs>
     <linearGradient id="continuum-bg" x1="13" y1="9" x2="83" y2="88" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#ffffff"/>
@@ -35,7 +35,7 @@
     font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif"
     font-size="66"
     font-weight="740"
-  >LawLink</text>
+  >Kingknow</text>
   <text
     x="172"
     y="133"

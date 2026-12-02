@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 168" role="img" aria-labelledby="title desc">
-  <title id="title">LawLink axis logo</title>
-  <desc id="desc">LawLink wordmark with two symmetric linked rings around a central matter axis.</desc>
+  <title id="title">Kingknow axis logo</title>
+  <desc id="desc">Kingknow wordmark with two symmetric linked rings around a central matter axis.</desc>
   <defs>
     <linearGradient id="axis-bg" x1="14" y1="8" x2="82" y2="88" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#ffffff"/>
@@ -22,7 +22,7 @@
     font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif"
     font-size="66"
     font-weight="740"
-  >LawLink</text>
+  >Kingknow</text>
   <text
     x="172"
     y="133"

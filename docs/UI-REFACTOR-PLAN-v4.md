@@ -1,4 +1,4 @@
-# LawLink UI v4 重构方案
+# Kingknow UI v4 重构方案
 
 > 状态：基础层实施已于 2026-08-23 获确认；业务页面迁移仍按批次验收
 > 前置依据：`docs/UI-AUDIT-v4.md`
@@ -87,7 +87,7 @@
 
 ```text
 src/components/
-├── ui/          # shadcn 原子组件，不承载 LawLink 业务视觉
+├── ui/          # shadcn 原子组件，不承载 Kingknow 业务视觉
 ├── patterns/    # PageHeader、Toolbar、StatusBadge、FormSection 等跨页面模式
 ├── layout/      # AppShell、Sidebar、Topbar
 └── <domain>/    # matters、finance、archive 等业务组合组件
@@ -165,7 +165,7 @@ src/components/
 
 Figma 插件是可选项，不是前置依赖。
 
-若接入 Figma，只建立一个 LawLink 文件：
+若接入 Figma，只建立一个 Kingknow 文件：
 
 - Variables：颜色、字体、间距、圆角；
 - Components：与 `patterns/` 一一对应；
@@ -181,7 +181,7 @@ Figma 插件是可选项，不是前置依赖。
 1. 文档与目录规则更新；
 2. 代码修改；
 3. lint、typecheck、Prisma 校验、生产构建；
-4. 确认 3000 端口属于 LawLink；
+4. 确认 3000 端口属于 Kingknow；
 5. 真实浏览器检查代表页面；
 6. 检查长名称、空数据、逾期、权限不足等异常状态；
 7. 记录仍未迁移的旧样式，不用临时覆盖掩盖。

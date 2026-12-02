@@ -88,7 +88,7 @@ export async function enrollStartTotp(input?: { code?: string }): Promise<{ secr
     where: { id: session.user.id },
     data: { totpSecret: encryptSecret(secret), totpEnabled: false }
   });
-  return { secret, uri: otpauthUri({ secret, account: session.user.email ?? session.user.id, issuer: "LawLink" }) };
+  return { secret, uri: otpauthUri({ secret, account: session.user.email ?? session.user.id, issuer: "Kingknow" }) };
 }
 
 /** 确认绑定：首验通过即启用并一次性发放 8 枚恢复码 */

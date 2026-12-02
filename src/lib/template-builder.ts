@@ -143,8 +143,8 @@ function sectionDefaults(children: (Paragraph | Table)[]): ISectionOptions {
 
 export async function pack(children: (Paragraph | Table)[]): Promise<Buffer> {
   const doc = new Document({
-    creator: "LawLink",
-    title: "LawLink 模板",
+    creator: "Kingknow",
+    title: "Kingknow 模板",
     sections: [sectionDefaults(children)]
   });
   return Packer.toBuffer(doc);

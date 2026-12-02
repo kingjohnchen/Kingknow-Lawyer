@@ -1,4 +1,4 @@
-## LawLink 工作区规则
+## Kingknow 工作区规则
 
 > 这是项目的"约束先行"文档。任何 AI 助手（含 Claude Code）或人类协作者在本仓库工作前，必须先读完本文件。
 > 规则与实践冲突时，先改本文件、再改代码。
@@ -7,7 +7,7 @@
 
 ### 一、项目定位
 
-- **LawLink** 是面向独立律师、小团队和小型律所的**开源、自部署**案件/项目管理系统。
+- **Kingknow** 是面向独立律师、小团队和小型律所的**开源、自部署**案件/项目管理系统。品牌名于 2026-12-02 由用户定稿，旧称 Kingknow 仅保留在历史记录、既有外部链接和不可逆技术标识中，不再用于新文案。
 - **品牌标语（2026-09-21 用户定稿）**：**事有经纬，案有始终。** README、GitHub 仓库简介及后续品牌展示统一使用此句；产品功能说明另行保留。
 - 第一版主线工作流：
   `收案登记 → 冲突检索 → 转正式案件 → 持续跟进 → 财务记录 → 结案归档 → 数据导出`
@@ -42,7 +42,7 @@
 ### 三、目录约定
 
 ```
-LawLink/
+Kingknow/
 ├── docs/                  # 设计文档（PRD / DATA-MODEL / UI-DESIGN）
 ├── prisma/                # schema、迁移、seed
 ├── public/                # 静态资源
@@ -55,7 +55,7 @@ LawLink/
 │   │   └── api/           # API 路由
 │   ├── components/
 │   │   ├── ui/            # shadcn/Radix 原子组件与全局无障碍、动效适配
-│   │   ├── patterns/      # LawLink 跨页面视觉与交互模式
+│   │   ├── patterns/      # Kingknow 跨页面视觉与交互模式
 │   │   ├── layout/        # AppShell、Sidebar、Topbar
 │   │   ├── matters/       # 案件相关组合组件
 │   │   └── ...
@@ -70,8 +70,8 @@ LawLink/
 ```
 
 **规则**：
-- `src/components/ui/` 只放 shadcn/Radix 原子组件。允许在原子层维护全站统一的语义 token、无障碍和基础动效适配，但禁止加入 LawLink 业务结构或领域判断；更新 shadcn 时必须审计并保留这些适配。
-- `src/components/patterns/` 放 `PageHeader`、`ListToolbar`、`FormSection`、全局动效策略等 LawLink 品牌化跨页面模式，不承载 Server Action 或领域状态机。
+- `src/components/ui/` 只放 shadcn/Radix 原子组件。允许在原子层维护全站统一的语义 token、无障碍和基础动效适配，但禁止加入 Kingknow 业务结构或领域判断；更新 shadcn 时必须审计并保留这些适配。
+- `src/components/patterns/` 放 `PageHeader`、`ListToolbar`、`FormSection`、全局动效策略等 Kingknow 品牌化跨页面模式，不承载 Server Action 或领域状态机。
 - 跨页面复用的业务组件提到对应领域目录，仅单页用的组件就近放在路由目录下 `_components/`。
 - 业务规则（金额计算、状态机、冲突匹配算法）一律沉淀到 `src/lib/` 或 `src/server/`，禁止散落在页面里。
 
@@ -164,7 +164,7 @@ v1 报告两条头牌 P1 经独立核对证伪/收窄后出 v2 修订版，本�
 - **P2-5 测试修复**：bugfix-regressions 补 `user.findMany` mock（「待确认实收通知」分支此前全程走 catch、断言在通知从未执行的情况下通过）；「通知发送失败不影响登记」用例改 mock 真实路径的 `createNotification` 并断言 `FEE_ENTRY_NOTIFY_FAILED` 审计（此前 mock 的 `notifyRoleApprovers` 根本不在此路径上）。
 - **P3 批**：auth 登录后状态更新改 await + 失败写 `LOGIN_POST_UPDATE_FAILED` 审计（此前 fire-and-forget 空吞，失败计数不清零可致误锁）；dashboard 逾期应收与 finance aging 回退路径改 Decimal 口径（此前 Number() 浮点累加）；`.env.example` 补 `AUDIT_RETENTION_DAYS` 与 `DISABLE_CRON`。
 - **新增测试**：`preservation-reminder.test.ts` 4 例（停用回退/全失效升级+当日去重/criticalOnly 档位补扫/EXPIRED+升级链）。终态：693 测试全绿（+4）、lint/typecheck/build 干净、`docker compose config` 通过、本地 dev 站点可达。
-- **部署链实测（事后补验，同日）**：实构建 `lawlink-app` 镜像（`docker compose --profile full build` 成功）+ 容器内以 nextjs 用户对运行中 db 真跑 `scripts/backup.sh`——bash/pg_dump 16.15 连库导出 739KB dump、manifest 的 `storage_path` 为 `/app/storage`（`APP_STORAGE_DIR` 变量修复生效）、`/app/backups` 目录可写、产物属主 nextjs；`--profile dev` 的 mailpit 服务启动 healthy（Web UI 200）。本机 1025 端口被系统进程占用，实测经临时端口覆盖完成，不影响 compose 服务定义；实测后 mailpit 已停删，lawlink-db 与 dev 服务未受影响。
+- **部署链实测（事后补验，同日）**：实构建 `kingknow-app` 镜像（`docker compose --profile full build` 成功）+ 容器内以 nextjs 用户对运行中 db 真跑 `scripts/backup.sh`——bash/pg_dump 16.15 连库导出 739KB dump、manifest 的 `storage_path` 为 `/app/storage`（`APP_STORAGE_DIR` 变量修复生效）、`/app/backups` 目录可写、产物属主 nextjs；`--profile dev` 的 mailpit 服务启动 healthy（Web UI 200）。本机 1025 端口被系统进程占用，实测经临时端口覆盖完成，不影响 compose 服务定义；实测后 mailpit 已停删，kingknow-db 与 dev 服务未受影响。
 - **未做（如实声明）**：02:30 cron 自动备份的持续观察与真实生产部署；P2-1 服务端按规则重算 dueAt、P2-2 冲突名称归一化、P2-3 邮件摘要分页、P2-4 诉讼时效/举证期限预置规则、F-1 送达台账（结构性，含 Schema 走审批）、P3-3 SSRF TOCTOU、F-2~F-6 产品层建议——均按 v2 §九 进 backlog 排期。
 
 ### F-1 送达台账批次（2026-09-21，v2 批准执行，阶段一已实施）
@@ -269,6 +269,7 @@ v1 报告两条头牌 P1 经独立核对证伪/收窄后出 v2 修订版，本�
 6.2 **容器镜像用 Debian slim + 显式指定 Prisma engine**（2026-09-21 首次暴露，2026-11 阿里云部署复核修正）。最初 `node:22-alpine` 缺 `openssl` 命令行，Prisma 探测失败会**静默回退**选 `openssl-1.1.x` 引擎，导致容器内 `prisma migrate deploy` / `db seed` 与查询全断；2026-11 部署进一步确认 Alpine 3.24 已移除 `openssl1.1-compat`、musl engine 不稳定。现行方案：deps / builder / runner 三阶段统一 `node:22-bookworm-slim`，安装 `openssl`/`libssl3`，`generator client` 显式 `binaryTargets = ["native", "debian-openssl-3.0.x"]`。runner 的 `pg_dump` 从 PGDG 源装 `postgresql-client-16`（bookworm 自带 15 低于服务端 16，不满足备份要求）。
    - 该故障**不会被任何本机验证发现**：宿主机有 openssl，`npm run build`、全部单测、生产构建与浏览器走查都正常；只有真正构建镜像并在容器内执行 Prisma 命令才会暴露。**容器部署路径必须实机验证，不能从本机通过推断。**
 6.3 **runner 镜像必须带 `next.config.mjs`**（2026-09-21 同批暴露）。本项目的 `distDir` 读 `NEXT_DIST_DIR`（构建产物在 `.next-build`，非默认 `.next`），配置文件不进镜像则 `next start` 去找 `.next` 并报 `Could not find a production build`，容器无限重启。该文件还承载 `serverExternalPackages`（缺则 `@napi-rs/canvas`/`unpdf` 依赖链上的路由 500）、`serverActions.bodySizeLimit`（材料上传 25MB）与全站安全响应头——**即便容器能起来，缺配置也是错的部署**。非 standalone 模式下 `next start` 的运行时最小集为：`next.config.mjs` + `.next-build` + `public` + `node_modules` + `package.json`；`instrumentation.ts` 已编译进 `.next-build/server/`，无需单独 COPY。
+6.4 **首次初始化必须走 `npm run db:init`，seed 不再靠人工记忆**（2026-12-02 部署反馈）。`postmigrate` 钩子把 `prisma db seed` 接在 `prisma migrate deploy` 之后，`db:init` 是唯一入口；runner 镜像自带 `src/`、`tsconfig.json` 与 `next-env.d.ts`，无需临时挂载即可在容器内完成初始化。生产进程启动时检查是否存在启用的系统超级管理员：缺失或数据库不可达时写明确错误日志，登录页同步显示初始化提示，不再让部署缺口直到用户尝试登录才暴露。密钥与管理员密码仍只从环境变量读取，禁止写入仓库或文档示例。
 7. **删除文件、`.env` / CI 修改、`git reset/rebase/push`、生产部署**必须先征得叶森确认（红线）。
 8. **附件**默认私有存储在 `storage/`，下载经鉴权 API，不暴露公开直链。
 
@@ -278,7 +279,7 @@ v1 报告两条头牌 P1 经独立核对证伪/收窄后出 v2 修订版，本�
 
 #### 业务端与管理后台分离（2026-09-06 确认）
 
-- LawLink 保持单体应用、单库和统一登录；新增 `/admin` 独立管理后台页面壳，不另建部署或日常管理员账号。本人账号可同时承担业务岗位和系统管理职责，审计始终落在同一 `User.id`。
+- Kingknow 保持单体应用、单库和统一登录；新增 `/admin` 独立管理后台页面壳，不另建部署或日常管理员账号。本人账号可同时承担业务岗位和系统管理职责，审计始终落在同一 `User.id`。
 - 业务端“个人设置”只保留本人资料与登录安全；律所信息、用户、岗位角色、律师团队、审批权限、归档制度、模板、自定义字段、外部接入和审计日志统一从管理后台进入。管理后台持续显示当前处于系统管理模式，并提供返回业务系统入口。
 - 第一阶段曾只分离路由、导航与页面壳；第二阶段已按 `docs/ADMIN-CONSOLE-PLAN.md` 以全新版本标准拆分业务岗位、系统管理资格和审批资格，不保留旧数据、旧角色或旧网址兼容逻辑。
 - `/admin/*` 为后台唯一入口，`/settings` 只保留个人资料与登录安全。系统管理操作统一校验 `SUPER_ADMIN`；主任律师原有提醒维护和批量导入资格保留。系统身份变更须失效旧会话、记录审计并保护最后一名有效超级管理员。`UserRole` 不包含混合型 `ADMIN`，超级管理员另持真实业务岗位。Schema 变更和旧路由删除已批准；新迁移 SQL 在执行前仍须单独获得明确批准。
@@ -382,7 +383,7 @@ npm run build             # 生产构建（最严的检查）
 
 UI 改动还要：在浏览器里把"金线"（典型工作流）走一遍，不只看类型/构建过。
 
-每次修改后还必须确认本地站点仍可访问：先核对端口监听进程属于 `/Users/yesen/Code/LawLink`，再打开 `http://localhost:3000/login` 或本次涉及页面。若服务已停止或端口不属于本仓库，先恢复/切换到正确 LawLink 服务并重新验证后再交付；不能只报告代码验证通过。
+每次修改后还必须确认本地站点仍可访问：先核对端口监听进程属于 `/Users/yesen/Code/LawLink`，再打开 `http://localhost:3000/login` 或本次涉及页面。若服务已停止或端口不属于本仓库，先恢复/切换到正确 Kingknow 服务并重新验证后再交付；不能只报告代码验证通过。
 
 ---
 

@@ -4,7 +4,7 @@ import { roleMutation } from "@/lib/roles/service";
 /**
  * v0.20: 把检索到的元典类案保存为案件 Document（category=JUDGMENT）
  *
- * 跳过 uploadDocument 的 file validation —— 这是 LawLink 内部生成的 md 文本，
+ * 跳过 uploadDocument 的 file validation —— 这是 Kingknow 内部生成的 md 文本，
  * 不走"用户上传"路径。
  */
 import { prisma } from "@/lib/prisma";

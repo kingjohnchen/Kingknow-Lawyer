@@ -1,5 +1,5 @@
 /**
- * LawLink 初始 seed
+ * Kingknow 初始 seed
  *
  * 包含：
  *   1. 默认系统超级管理员账号（从 SEED_ADMIN_* 环境变量读取，业务岗位默认为经办律师）
@@ -31,7 +31,7 @@ type CauseSeed = {
 };
 
 async function seedAdmin() {
-  const email = process.env.SEED_ADMIN_EMAIL ?? "admin@lawlink.local";
+  const email = process.env.SEED_ADMIN_EMAIL ?? "admin@kingknow.local";
   const password = process.env.SEED_ADMIN_PASSWORD ?? "ChangeMe!2026";
   const name = process.env.SEED_ADMIN_NAME ?? "系统管理员";
 

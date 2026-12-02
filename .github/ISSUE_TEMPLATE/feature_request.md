@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest a focused LawLink improvement
+about: Suggest a focused Kingknow improvement
 title: "[Feature] "
 labels: enhancement
 assignees: ""

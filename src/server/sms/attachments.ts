@@ -378,7 +378,7 @@ async function fetchWithRedirects(url: string): Promise<{ response: Response; fi
         redirect: "manual",
         signal: controller.signal,
         headers: {
-          "User-Agent": "LawLink/1.0 court-sms-attachment-fetcher",
+          "User-Agent": "Kingknow/1.0 court-sms-attachment-fetcher",
           Accept: "application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*,application/zip,*/*;q=0.8"
         }
       });

@@ -80,7 +80,7 @@ export async function GET(
   });
 
   const ics = buildIcs({
-    calendarName: `LawLink 日程 · ${user.name}`,
+    calendarName: `Kingknow 日程 · ${user.name}`,
     events
   });
 
@@ -90,7 +90,7 @@ export async function GET(
       "Content-Type": "text/calendar; charset=utf-8",
       // 重置订阅链接后旧 token 立即失效：不缓存（此前 max-age=300 让旧链接最长 5 分钟仍可读）
       "Cache-Control": "private, no-store",
-      "Content-Disposition": 'inline; filename="lawlink.ics"'
+      "Content-Disposition": 'inline; filename="kingknow.ics"'
     }
   });
 }

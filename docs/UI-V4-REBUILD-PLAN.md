@@ -1,4 +1,4 @@
-# LawLink v4「墨案」UI 按效果图全面重建方案
+# Kingknow v4「墨案」UI 按效果图全面重建方案
 
 > 状态：2026-09-13 叶森批准执行
 > 分支：`ui/v4-rebuild`（起点 22fa4f5 = zcode 在途改动检查点；原始 patch 另存 `backups/zcode-v4-wip-20260913.patch`）

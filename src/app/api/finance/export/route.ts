@@ -80,7 +80,7 @@ export async function GET(req: Request) {
     detail: { rows: lines.length }
   });
 
-  const filename = `lawlink-收付流水-${shDayKey(new Date())}.csv`;
+  const filename = `kingknow-收付流水-${shDayKey(new Date())}.csv`;
   return new NextResponse(csv, {
     status: 200,
     headers: {

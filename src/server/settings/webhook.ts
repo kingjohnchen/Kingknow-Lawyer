@@ -3,7 +3,7 @@
  *
  * 单 SystemSetting key `notifyWebhook`。两家的自定义机器人都接受
  * POST {"msgtype":"text","text":{"content":"..."}}，无需区分厂商；
- * 钉钉机器人若配置了「自定义关键词」安全设置，消息以「LawLink」开头即可命中。
+ * 钉钉机器人若配置了「自定义关键词」安全设置，消息以「Kingknow」开头即可命中。
  * 沿用 firm-profile 的「单 key + 类型化读写」范式。
  */
 import { prisma } from "@/lib/prisma";

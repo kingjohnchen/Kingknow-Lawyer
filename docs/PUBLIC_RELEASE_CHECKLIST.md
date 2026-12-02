@@ -1,4 +1,4 @@
-# LawLink Public Release Checklist
+# Kingknow Public Release Checklist
 
 This checklist applies to each public source release. Publishing source is separate from production deployment or security certification. Current user-facing behavior is documented in [the v2 release guide](./RELEASE-GUIDE-v2.md).
 

@@ -72,7 +72,7 @@ export function FirmProfileForm({ initial }: { initial: Initial }) {
     startTransition(async () => {
       try {
         await saveFirmProfileAction({
-          firmName: firmName.trim() || "LawLink",
+          firmName: firmName.trim() || "Kingknow",
           firmSubtitle,
           matterCodePrefix: prefix,
           firmShortName: shortName,
@@ -96,7 +96,7 @@ export function FirmProfileForm({ initial }: { initial: Initial }) {
           <h2 className="text-[14px] font-semibold">律所品牌</h2>
         </header>
         <p className="mb-4 text-[12px] text-muted-foreground">
-          侧边栏顶部显示的名称、副标题与标志图片。留空名称将回退默认「LawLink」。
+          侧边栏顶部显示的名称、副标题与标志图片。留空名称将回退默认「Kingknow」。
         </p>
 
         <div className="flex items-start gap-5">

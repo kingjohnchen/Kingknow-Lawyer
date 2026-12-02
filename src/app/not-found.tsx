@@ -9,7 +9,7 @@ export default function NotFound() {
         <h1 className="mt-2 text-[20px] font-bold text-[var(--t-primary)]">页面不存在</h1>
         <p className="mt-2 text-[12.5px] leading-relaxed text-[var(--t-muted)]">链接可能有误或页面已调整。</p>
         <div className="mt-5 flex justify-center">
-          <Link href="/" className="btn btn-primary btn-sm">返回 LawLink</Link>
+          <Link href="/" className="btn btn-primary btn-sm">返回 Kingknow</Link>
         </div>
       </div>
     </div>

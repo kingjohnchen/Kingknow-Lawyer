@@ -35,6 +35,11 @@
 .mo-login .fp-body { margin: auto 0; max-width: 360px; width: 100%; align-self: center; }
 .mo-login .fp-title { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 6px; }
 .mo-login .fp-sub { font-size: 13px; color: var(--t-muted); margin-bottom: 30px; }
+.mo-login .fp-bootstrap-warning { display: flex; gap: 9px; margin-bottom: 20px; padding: 11px 13px;
+    border-radius: 10px; background: var(--amber-bg); border: 1px solid var(--amber-line);
+    color: var(--t-secondary); font-size: 12px; line-height: 1.6; }
+.mo-login .fp-bootstrap-warning svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; color: var(--amber); }
+.mo-login .fp-bootstrap-warning strong { display: block; color: var(--amber); font-size: 12.5px; margin-bottom: 2px; }
 .mo-login .fp-field { margin-bottom: 16px; }
 .mo-login .fp-label { display: block; font-size: 12.5px; font-weight: 600; color: var(--t-secondary); margin-bottom: 7px; }
 .mo-login .fp-input { display: flex; align-items: center; gap: 9px; height: 42px; padding: 0 13px;

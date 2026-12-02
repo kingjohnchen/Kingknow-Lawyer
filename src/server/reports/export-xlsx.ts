@@ -14,7 +14,7 @@ import { getReportData } from "./queries";
 
 export async function buildReportWorkbook(period: ReportPeriod, access: ReportAccess = { matters: {}, finance: {} }): Promise<Buffer> {
   const wb = new ExcelJS.Workbook();
-  wb.creator = "LawLink";
+  wb.creator = "Kingknow";
   wb.created = new Date();
 
   // Sheet 1: 案件清单（本期新收）

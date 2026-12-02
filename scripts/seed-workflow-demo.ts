@@ -60,7 +60,7 @@ export async function seedWorkflowDemo(db: PrismaClient, ownerId: string) {
       return m;
     }
     async function doc(matterId: string, name: string, opts: { category?: string; status?: string; sourceOrigin?: string; uploadedById: string; procedureId?: string; folderId?: string; approved?: boolean; invoiceNo?: string } ) {
-      const buf = Buffer.from(`LawLink 演示材料：${name}\n合成演示数据 · 文本占位文件 · 生成于 ${now.toISOString()}\n`, 'utf8');
+      const buf = Buffer.from(`Kingknow 演示材料：${name}\n合成演示数据 · 文本占位文件 · 生成于 ${now.toISOString()}\n`, 'utf8');
       const path = await storage.writeFile(`m_${matterId}`, buf);
       return tx.document.create({ data: { matterId, name, category: (opts.category ?? 'OTHER') as never, status: (opts.status ?? 'DRAFT') as never, sourceOrigin: opts.sourceOrigin as never, procedureId: opts.procedureId, folderId: opts.folderId, path, mimeType: 'text/plain', size: buf.length, sha256: sha256(buf), uploadedById: opts.uploadedById, ...(opts.approved ? { status: 'APPROVED' as never, reviewedById: opts.uploadedById, reviewedAt: at(-14), approvedById: opts.uploadedById, approvedAt: at(-14) } : {}) } });
     }

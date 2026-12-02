@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 168" role="img" aria-labelledby="title desc">
-  <title id="title">LawLink flow logo</title>
-  <desc id="desc">LawLink wordmark with a document and matter-route symbol.</desc>
+  <title id="title">Kingknow flow logo</title>
+  <desc id="desc">Kingknow wordmark with a document and matter-route symbol.</desc>
   <defs>
     <linearGradient id="flow-bg" x1="14" y1="9" x2="82" y2="89" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#13243d"/>
@@ -28,7 +28,7 @@
     font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif"
     font-size="66"
     font-weight="740"
-  >LawLink</text>
+  >Kingknow</text>
   <text
     x="172"
     y="133"

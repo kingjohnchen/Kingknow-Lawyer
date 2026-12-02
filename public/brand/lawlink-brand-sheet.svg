@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" role="img" aria-labelledby="title desc">
-  <title id="title">LawLink brand sheet</title>
-  <desc id="desc">A brand preview sheet for LawLink official mark, wordmark, colors, and usage notes.</desc>
+  <title id="title">Kingknow brand sheet</title>
+  <desc id="desc">A brand preview sheet for Kingknow official mark, wordmark, colors, and usage notes.</desc>
   <rect width="1100" height="720" fill="#edf0f4"/>
   <rect x="48" y="44" width="1004" height="632" rx="30" fill="#ffffff" stroke="#d8e1ea"/>
-  <text x="92" y="112" fill="#0f1b2d" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="760">LawLink Brand System</text>
-  <text x="94" y="148" fill="#5f6d7e" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="500">Official mark based on the default LawLink favicon</text>
+  <text x="92" y="112" fill="#0f1b2d" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="760">Kingknow Brand System</text>
+  <text x="94" y="148" fill="#5f6d7e" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="500">Official mark based on the default Kingknow favicon</text>
 
   <g transform="translate(92 202)">
     <rect width="164" height="164" rx="34" fill="#0f1b2d"/>
@@ -18,7 +18,7 @@
       <path d="M27 27h15v42H27zM54 27h15v42H54z" fill="#ffffff"/>
       <path d="M27 66h42v6H27zM42 45h12v6H42z" fill="#00a6a6"/>
     </g>
-    <text x="128" y="63" fill="#0f1b2d" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="62" font-weight="760">LawLink</text>
+    <text x="128" y="63" fill="#0f1b2d" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="62" font-weight="760">Kingknow</text>
   </g>
 
   <g transform="translate(92 430)">
