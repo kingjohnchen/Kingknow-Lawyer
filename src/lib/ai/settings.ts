@@ -6,7 +6,7 @@
  * apiKey 用 storage/crypto 同密钥（STORAGE_ENCRYPTION_KEY）加密存。
  *
  * 默认 provider：通义千问（决策 PRD §13.8.2 阿里云百炼免费额度大）。
- * 但用户可改任何 OpenAI 兼容 endpoint：DeepSeek / Kimi / 智谱 / OpenAI / OpenRouter / Ollama。
+ * 但用户可改任何 OpenAI 兼容 endpoint：腾讯混元 / DeepSeek / Kimi / 智谱 / OpenAI / OpenRouter / Ollama。
  */
 import { prisma } from "@/lib/prisma";
 import { encryptBuffer, decryptBuffer } from "@/lib/storage/crypto";

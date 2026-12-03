@@ -24,11 +24,8 @@ export default async function LoginPage() {
         <div className="brand-panel">
           <div className="bp-brand">
             <div className="bp-mark">
-              <svg width="19" height="19" viewBox="0 0 16 16" fill="none" aria-hidden>
-                <rect x="3" y="2.6" width="2.7" height="10.8" rx="1.1" fill="#fff" />
-                <rect x="8.4" y="2.6" width="2.7" height="10.8" rx="1.1" fill="#fff" />
-                <rect x="3" y="6.8" width="8.1" height="2.4" rx="1.1" fill="#00A6A6" />
-              </svg>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/kingknow-mark.svg" alt="" className="h-full w-full rounded-[10px] object-contain" />
             </div>
             <div>
               <div className="bp-name">Kingknow</div>

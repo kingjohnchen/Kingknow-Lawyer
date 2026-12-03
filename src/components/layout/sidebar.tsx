@@ -55,15 +55,8 @@ export function BrandMark({ logoDataUrl, name, size = 30 }: { logoDataUrl?: stri
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={logoDataUrl} alt={name} className="shrink-0 rounded-lg object-contain" style={{ width: size, height: size }} />;
   }
-  return (
-    <span className="brand-mark" style={{ width: size, height: size }} aria-hidden>
-      <svg width={size * 0.53} height={size * 0.53} viewBox="0 0 16 16" fill="none">
-        <rect x="3" y="2.6" width="2.7" height="10.8" rx="1.1" fill="#fff" />
-        <rect x="8.4" y="2.6" width="2.7" height="10.8" rx="1.1" fill="#fff" />
-        <rect x="3" y="6.8" width="8.1" height="2.4" rx="1.1" fill="#00A6A6" />
-      </svg>
-    </span>
-  );
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src="/brand/kingknow-mark.svg" alt={name} className="shrink-0 rounded-lg object-contain" style={{ width: size, height: size }} />;
 }
 
 /** 导航内容 — 桌面侧边栏和移动 Sheet 共用 */

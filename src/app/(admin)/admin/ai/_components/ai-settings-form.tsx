@@ -56,6 +56,14 @@ const PROVIDER_PRESETS = [
     link: "https://open.bigmodel.cn/"
   },
   {
+    name: "腾讯混元",
+    baseUrl: "https://api.hunyuan.cloud.tencent.com/v1",
+    text: "hunyuan-turbos-latest",
+    vision: "hunyuan-vision",
+    apply: "腾讯云混元控制台获取 key",
+    link: "https://console.cloud.tencent.com/hunyuan/start"
+  },
+  {
     name: "本地 Ollama",
     baseUrl: "http://localhost:11434/v1",
     text: "qwen2.5:7b",

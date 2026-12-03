@@ -2,7 +2,7 @@
  * v0.9.1 OpenAI 兼容协议封装
  *
  * 所有调用走 {baseUrl}/chat/completions。
- * 支持 OpenAI / 通义 / DeepSeek / Kimi / 智谱 / OpenRouter / Ollama 等。
+ * 支持 OpenAI / 通义 / 腾讯混元 / DeepSeek / Kimi / 智谱 / OpenRouter / Ollama 等。
  *
  * server-side only（直接读 SystemSetting）。
  */
