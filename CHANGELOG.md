@@ -15,7 +15,7 @@
 - **初始化缺口提前暴露**：生产进程启动时检查是否存在启用的系统超级管理员，缺失或数据库不可达时写明确错误日志；登录页同步显示初始化提示，不再以正常登录表单误导部署方。
 - **修复 Next.js 16 筛选参数失效**：制度规范、律所文书、管理后台审计页的 `searchParams` 改为 Promise 并 `await`，避免筛选条件被忽略。
 - **安装指南支持 Nginx 方案**：新增 `deploy/nginx/kingknow.conf.example`（HTTP→HTTPS、WebSocket、32MB 上传上限），安装指南第十一节给出 Caddy 与 Nginx 两套可选 HTTPS 入口及证书续期步骤。
-- **AI 服务商预设增加腾讯混元**：管理后台「AI 与元典」可一键填入混元 OpenAI 兼容接口（`hunyuan-turbos-latest` 文本 / `hunyuan-vision` 视觉），默认仍为通义千问。
+- **AI 服务商预设增加腾讯混元（TokenHub）**：管理后台「AI 与元典」可一键填入腾讯云 TokenHub 统一网关（`https://tokenhub.tencentcloudmaas.com/v1`，文本/视觉均用 `hy4`，密钥在 TokenHub 控制台 API Key 管理页获取），默认仍为通义千问。
 - **品牌定稿为 Kingknow**：界面、导出文件名、日历订阅、文档与示例配置的品牌文案统一替换；PNG 字标、SVG 字标、方形标志、单色标志、去背符号、品牌预览图与 favicon 均按用户提供的 Kingknow 企业 logo 重画，登录页及侧栏默认标志同步切换，正式资产文件名改为 `kingknow-*`；删除 `public/` 下 36 个无引用的旧企业标志探索稿（SVG/PNG 各 18 个）；发布链接统一改到 `kingjohnchen/Kingknow-Lawyer`；CI 的数据库/账号/管理员邮箱同步改为 `kingknow`（经用户明确授权）。经用户确认现有部署数据可丢弃后，证件盲索引与桌面取件令牌的 HMAC 域分隔标签改为 `kingknow:*`，数据库触发器函数改为 `kingknow_*`；旧盲索引/令牌失效，旧库不可直接迁移，必须重建数据库后全新安装。
 
 ## [2.0.1] - 2026-09-21
