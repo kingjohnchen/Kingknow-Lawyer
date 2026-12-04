@@ -4,7 +4,7 @@
 
 ## 授权与当前状态
 
-已批准角色方案、Schema 修改及生成 SQL；叶森在审阅本次 SQL 后回复“批准”，授权执行本地角色迁移。数据库中的角色结构及行政配置现已启用。
+已批准角色方案、Schema 修改及生成 SQL；锦囊信息在审阅本次 SQL 后回复“批准”，授权执行本地角色迁移。数据库中的角色结构及行政配置现已启用。
 
 完整 SQL：[`prisma/migrations/20260906180000_custom_roles/migration.sql`](../prisma/migrations/20260906180000_custom_roles/migration.sql)。该文件共 58 行，由本次前后 Schema diff 生成并补充一致性约束和初始行政配置。`migrate dev --create-only` 在当前环境未能完成，未因此重置数据库。
 

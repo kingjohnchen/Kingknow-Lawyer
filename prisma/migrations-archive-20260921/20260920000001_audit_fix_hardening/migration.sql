@@ -1,5 +1,5 @@
 -- 2026-09-19 第三轮审计修复：数据层加固（2026-09-20 A 批修订后重新展示）
--- ⚠️ 仅生成（create-only），未执行；执行前须经叶森确认（AGENTS.md §五.6）
+-- ⚠️ 仅生成（create-only），未执行；执行前须经锦囊信息确认（AGENTS.md §五.6）
 --
 -- 1) FeeEntry.confirmState 默认值 CONFIRMED → PENDING
 --    「实收一律两步，无人例外」：任何漏写 confirmState 的 RECEIVED 插入此前会

@@ -59,3 +59,15 @@ This checklist applies to each public source release. Publishing source is separ
 ## Local Data Reset Is Separate
 
 Publishing to GitHub does not publish your local database or local attachments as long as ignored files are not force-added. If you want to wipe the local development database, do that only after making a private backup and confirming the action explicitly.
+
+## 附录：首次建库命令模板（历史）
+
+Kingknow 已公开发布，日常维护不要再次创建仓库或覆盖远端。仅在从零建立公开仓库时参考以下模板；推送前必须由你明确确认。
+
+```bash
+git remote add origin git@github.com:<your-account>/Kingknow.git
+git branch -M main
+git push -u origin main
+```
+
+无 SSH key 时可将第一行换成 HTTPS 地址 `https://github.com/<your-account>/Kingknow.git`。更完整的首次发布背景见[归档的发布手册](./archive/GITHUB_PUBLISHING_GUIDE.md)与[归档的体检记录](./archive/PUBLISH_READINESS_REPORT.md)。

@@ -110,4 +110,8 @@ Kingknow 面向独立律师、小团队和小型律所，采用 MIT 协议，开
 - [详细 CHANGELOG](https://github.com/kingjohnchen/Kingknow-Lawyer/blob/v2.0.0/CHANGELOG.md)
 - [与 RC1 的代码比较](https://github.com/kingjohnchen/Kingknow-Lawyer/compare/v2.0.0-rc.1...v2.0.0)
 
+## 历史 RC1 说明
+
+候选版说明与验证记录已归档：[RELEASE-NOTES-v2.0.0-rc.1.md](./archive/releases-rc1/RELEASE-NOTES-v2.0.0-rc.1.md)、[RELEASE-VALIDATION-v2.0.0-rc.1.md](./archive/releases-rc1/RELEASE-VALIDATION-v2.0.0-rc.1.md)。RC1 仅面向独立空库试用；正式版的升级边界与验证结果以本文及 [v2 使用指南](./RELEASE-GUIDE-v2.md)为准。
+
 欢迎通过 Issues 提交可复现问题，请先脱敏案件及个人信息。安全漏洞依 [Security Policy](https://github.com/kingjohnchen/Kingknow-Lawyer/blob/v2.0.0/SECURITY.md) 私下报告。

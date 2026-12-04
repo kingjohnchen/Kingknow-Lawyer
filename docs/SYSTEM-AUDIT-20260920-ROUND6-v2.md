@@ -1,7 +1,7 @@
 # Kingknow 第六轮全系统体检报告 v2（2026-09-20）
 
-> **本版取代 v1**（`SYSTEM-AUDIT-20260920-ROUND6.md`，原件保留未改）。
-> v1 的两条头牌 P1 经叶森独立核对后证伪或收窄，已按实证修正；修订依据见文末 §七。
+> **本版取代 v1**（[`SYSTEM-AUDIT-20260920-ROUND6.md`](./archive/audit-v1/SYSTEM-AUDIT-20260920-ROUND6.md)，原件保留未改）。
+> v1 的两条头牌 P1 经锦囊信息独立核对后证伪或收窄，已按实证修正；修订依据见文末 §七。
 > **v1 不得作为修复依据使用。**
 >
 > 范围：代码缺陷 + 业务流程与功能目的层的逻辑漏洞。
@@ -231,7 +231,7 @@ const notes = await prisma.notification.findMany({ where: { createdAt: { gte: st
 
 生产代码本身没问题，问题是 mock 未提供 `prisma.user.findMany`，**通知分支全程走 catch，三个用例的断言仍然通过**。「登记待确认实收 → 通知有权确认的人」这条链路在测试里从未真正执行过。
 
-叶森核对补充：名为「通知发送失败不影响登记」的用例 mock 的是 `notifyRoleApprovers`，**该函数根本不在此路径上**——断言的确实是 mock 缺失，不是业务容错。
+锦囊信息核对补充：名为「通知发送失败不影响登记」的用例 mock 的是 `notifyRoleApprovers`，**该函数根本不在此路径上**——断言的确实是 mock 缺失，不是业务容错。
 
 **建议**：补 mock 并断言收件人集合；把「通知失败」计入可见台账（与 P1-4 同一机制）。
 
@@ -301,7 +301,7 @@ const notes = await prisma.notification.findMany({ where: { createdAt: { gte: st
 
 - **未做**：浏览器端金线走查（AGENTS 第七节要求的 UI 验收）。本轮是静态审计 + 单测/构建验证，未起服务走页面。
 - **未验证**：多用户并发下的事务行为（Serializable 冲突重试、advisory lock 竞争）——需压测环境。
-- **部分验证**：P1-1(a) 的 compose 非法经叶森实跑 `docker compose config` 确认；(b) 的镜像内容基于 Dockerfile 静态阅读，**未实际构建镜像跑一次备份**，修复前建议实测。
+- **部分验证**：P1-1(a) 的 compose 非法经锦囊信息实跑 `docker compose config` 确认；(b) 的镜像内容基于 Dockerfile 静态阅读，**未实际构建镜像跑一次备份**，修复前建议实测。
 - **未审**：AI 与元典外发的提示词注入面、OCR 结果可信度边界、短信取件对具体法院平台的兼容性（无真实样本）。
 - **未审**：`src/components/` 的 UI 层一致性（v4 墨案重建属另一条线）。
 
@@ -309,7 +309,7 @@ const notes = await prisma.notification.findMany({ where: { createdAt: { gte: st
 
 ## 七、v1 → v2 修订记录
 
-叶森独立核对全部发现并逐条验证证据，本版据此修正。修正项及其性质：
+锦囊信息独立核对全部发现并逐条验证证据，本版据此修正。修正项及其性质：
 
 | 项 | v1 结论 | v2 结论 | 我的错误性质 |
 |---|---|---|---|
@@ -321,7 +321,7 @@ const notes = await prisma.notification.findMany({ where: { createdAt: { gte: st
 | 原 P3-5 env | 缺 7 项 | 实缺 2 项（`AUDIT_RETENTION_DAYS`/`DISABLE_CRON`） | **检索方法有缺陷**——`grep -v '^#'` 过滤掉了注释形态的变量声明 |
 | 原 P3-2/P3-6 | 时区缺陷 | 撤销：civil 载体，时区无关；属规则一致性 | 同原 P1-5 的方法错误 |
 | 基线 | 61 个未提交改动 | 62 个 | 计数偏差 |
-| §六 协作风险 | zcode-cli 疑似并发写 | 即叶森本人核对会话，只读，无并发写冲突 | 误判 |
+| §六 协作风险 | zcode-cli 疑似并发写 | 即锦囊信息本人核对会话，只读，无并发写冲突 | 误判 |
 
 **教训（供后续审计复用）**：涉及时区的断言，必须先确认**生产调用方实际传入什么**，再构造测试输入；不得用自造输入反推生产行为。涉及「机制缺失」的断言，必须读完该机制的全部注册点，不能以模块头部注释为准。
 
@@ -353,4 +353,4 @@ const notes = await prisma.notification.findMany({ where: { createdAt: { gte: st
 
 ---
 
-*本报告遵「发现与修复分离」，未包含任何代码改动。v1 保留于 `SYSTEM-AUDIT-20260920-ROUND6.md`，仅供修订对照，不得作为修复依据。*
+*本报告遵「发现与修复分离」，未包含任何代码改动。v1 归档于 [`SYSTEM-AUDIT-20260920-ROUND6.md`](./archive/audit-v1/SYSTEM-AUDIT-20260920-ROUND6.md)，仅供修订对照，不得作为修复依据。*

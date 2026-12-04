@@ -43,7 +43,7 @@ CREATE UNIQUE INDEX "User_idNumber_key" ON "User"("idNumber");
 ## 实施顺序
 
 1. 确认本方案和 Schema 修改范围后，先同步 `AGENTS.md`、`docs/PRD.md`、`docs/DATA-MODEL.md`。
-2. 修改 Schema，按项目规则使用 `prisma migrate dev --create-only` 生成正式 SQL，核对是否只包含上列变更；若工具要求重置数据库则停止。正式 SQL 展示给叶森确认后才执行迁移。
+2. 修改 Schema，按项目规则使用 `prisma migrate dev --create-only` 生成正式 SQL，核对是否只包含上列变更；若工具要求重置数据库则停止。正式 SQL 展示给锦囊信息确认后才执行迁移。
 3. 在现有 `src/server/users/` 集中实现校验、本人修改和管理员更正；在个人信息页及用户管理页接入表单，不另建用户身份体系。
 4. 验证后交付。保留工作区已有改动，不修改环境配置、凭据或部署配置。
 

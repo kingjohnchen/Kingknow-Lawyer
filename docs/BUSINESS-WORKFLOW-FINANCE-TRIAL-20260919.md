@@ -43,7 +43,7 @@
 |---|---|
 | `prisma/schema.prisma` | `a8e4a028f6d9a6d334aa7473352f5adb9942752fcfcb7750a1ce1e98f28330b1` |
 | `prisma/workflow-finance-proposal.prisma` | `4bdfec01d6f276cb87fca682689551a65a2fec5bc7f97b7aec9f26ee30dedf6f` |
-| `docs/BUSINESS-WORKFLOW-FINANCE-MIGRATION-20260919.sql` | `1442c4edd5ed14d95c21265b2780466fa4b00d393091fa0675d7b2b1334dc4fa` |
+| `prisma/migrations-archive-20260921/20260919000002_business_workflow_repair/migration.sql` | `1442c4edd5ed14d95c21265b2780466fa4b00d393091fa0675d7b2b1334dc4fa` |
 
 ---
 
@@ -92,7 +92,7 @@
 |---|---|
 | `prisma/schema.prisma` | `a8e4a028f6d9a6d334aa7473352f5adb9942752fcfcb7750a1ce1e98f28330b1` |
 | `prisma/workflow-finance-proposal.prisma` | `e212485fd6023c93b8346e19cebab4210e3c93ccf5816810af9c93f59e1db61e` |
-| `docs/BUSINESS-WORKFLOW-FINANCE-MIGRATION-20260919.sql` | `095b18ba1af4382771a4ede4140398b66b03a94d57c0791084ab2e1fbb7869fe` |
+| `prisma/migrations-archive-20260921/20260919000002_business_workflow_repair/migration.sql` | `095b18ba1af4382771a4ede4140398b66b03a94d57c0791084ab2e1fbb7869fe` |
 
 ## 切换边界与下一批
 
@@ -114,7 +114,7 @@
 
 - 授权：2026-09-19 用户明确要求“在独立测试库初始化现行模型并试执行该 SQL”。
 - 成功测试库：`lawlink_workflow_trial_20260919_91ec8635`，完成于 `2026-09-19T13:32:13.683Z`。
-- 从 `prisma/schema.prisma` 生成空库建表 SQL，在新库初始化，再写入合成记录，最后执行 `docs/BUSINESS-WORKFLOW-FINANCE-MIGRATION-20260919.sql`。SQL 自带 BEGIN/COMMIT，整体提交成功。
+- 从 `prisma/schema.prisma` 生成空库建表 SQL，在新库初始化，再写入合成记录，最后执行 `prisma/migrations-archive-20260921/20260919000002_business_workflow_repair/migration.sql`。SQL 自带 BEGIN/COMMIT，整体提交成功。
 - 未复制客户或案件数据，未运行 seed，未发送通知。测试账号停用且无有效登录密码。
 - 当前业务连接仅用于读取数据库名称、检查测试库名不存在、创建独立库；建表、样本和迁移均通过显式测试库连接执行。之后只读确认当前业务库没有本次五张新表。
 - 运行 Schema 和客户端未切换；未把 SQL 放入正式迁移目录。SQL 头部保留原审阅标识，其“尚未执行”是生成时状态；本报告记录独立试执行，当前业务库仍未执行。

@@ -114,7 +114,7 @@ Next.js 16 / React 19 / TypeScript；shadcn/ui、Tailwind CSS、Framer Motion；
 | [工作区规则](./AGENTS.md) / [贡献说明](./CONTRIBUTING.md) | 协作规范 |
 | [PRD](./docs/PRD.md) / [数据模型](./docs/DATA-MODEL.md) / [UI 规范](./docs/UI-DESIGN.md) | 当前设计入口与历史演进记录；旧章节不作为当前授权依据 |
 | [公开发布检查清单](./docs/PUBLIC_RELEASE_CHECKLIST.md) | 敏感资料与交付检查 |
-| [早期发布体检记录](./docs/PUBLISH_READINESS_REPORT.md) | 历史检查结果，不代表当前安全状态 |
+| [早期发布体检记录](./docs/archive/PUBLISH_READINESS_REPORT.md) | 已归档的历史检查结果，不代表当前安全状态 |
 
 ## 协议与使用边界
 

@@ -6,7 +6,7 @@ describe("邮件提醒渠道（SMTP）", () => {
   it("未配置 SMTP 时跳过发送（不抛错、不建传输器）", async () => {
     delete process.env.SMTP_HOST;
     expect(isEmailConfigured()).toBe(false);
-    const res = await sendReminderEmail({ to: "a@b.c", userName: "叶森", lines: ["x"] });
+    const res = await sendReminderEmail({ to: "a@b.c", userName: "锦囊信息", lines: ["x"] });
     expect(res).toEqual({ ok: true, skipped: true });
   });
 });

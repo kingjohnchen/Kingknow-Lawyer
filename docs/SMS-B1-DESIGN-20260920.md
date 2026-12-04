@@ -1,6 +1,6 @@
 # 法院短信专项 B1 数据模型与实施设计（2026-09-20）
 
-> 状态：设计稿，供叶森审阅。本文件不执行任何变更；Schema/迁移按 create-only 流程另行生成 SQL 展示后批准执行。A 批已完成部分（全量枚举、回归测试）见文末。
+> 状态：设计稿，供锦囊信息审阅。本文件不执行任何变更；Schema/迁移按 create-only 流程另行生成 SQL 展示后批准执行。A 批已完成部分（全量枚举、回归测试）见文末。
 > 依据：`SYSTEM-AUDIT-REMEDIATION-V3-20260920.md` §4/§6/§10；2026-09-20 用户确认：不做特定平台硬编码清单、OCR 用云 API provider。
 
 ## 1. B1 目标边界
@@ -108,7 +108,7 @@ enum SmsFileSource { LINK_FETCH MANUAL_UPLOAD }
 
 | # | 事项 | 依赖 |
 | --- | --- | --- |
-| 1 | 迁移 SQL create-only 生成并展示（§2.4） | 叶森批准执行 |
+| 1 | 迁移 SQL create-only 生成并展示（§2.4） | 锦囊信息批准执行 |
 | 2 | schema.prisma 同步 + client generate | 1 |
 | 3 | 队列任务 sms.attachment_fetch + 幂等 worker | 2 |
 | 4 | SmsInboundFile 服务层（写入/补传/转正/纠错）+ 审计 | 2 |

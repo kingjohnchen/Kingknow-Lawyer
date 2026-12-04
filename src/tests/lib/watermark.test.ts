@@ -28,7 +28,7 @@ describe("下载水印（P1 §四）", () => {
 
   it("中文文案转 ASCII 安全形态（Helvetica 可编码）", async () => {
     const original = await samplePdf();
-    const marked = await watermarkPdf({ buf: original, text: "立正律所 · 叶森" });
+    const marked = await watermarkPdf({ buf: original, text: "立正律所 · 锦囊信息" });
     expect(marked).not.toBeNull(); // 内部已替换非 ASCII，加载成功
   });
 

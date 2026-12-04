@@ -10,7 +10,7 @@ import { shDayKey, shTime } from "@/lib/ui/sh-time";
 
 export interface WatermarkInput {
   buf: Buffer;
-  /** 水印行文字，如「立正律师事务所 · 叶森 · 2026-09-13 14:30」 */
+  /** 水印行文字，如「立正律师事务所 · 锦囊信息 · 2026-09-13 14:30」 */
   text: string;
 }
 

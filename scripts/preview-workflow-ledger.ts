@@ -17,7 +17,7 @@ async function main() {
   const url=new URL(process.env.DATABASE_URL!);
   if(decodeURIComponent(url.pathname.slice(1))===database)throw new Error("源连接不能是测试库");
   // 只读取当前工作区用户标识及会话版本，不读取密码/证件/案件。
-  const people=await source.user.findMany({where:{name:"叶森",active:true,systemRole:"SUPER_ADMIN"},select:{id:true,sessionVersion:true}});
+  const people=await source.user.findMany({where:{name:"锦囊信息",active:true,systemRole:"SUPER_ADMIN"},select:{id:true,sessionVersion:true}});
   if(people.length!==1)throw new Error("不能唯一确定当前验收会话，请停止");
   previewUserId=people[0].id;
   url.pathname=`/${database}`;url.searchParams.set("schema","public");

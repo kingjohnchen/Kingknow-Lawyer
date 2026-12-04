@@ -1,6 +1,6 @@
 # Kingknow v4「墨案」UI 按效果图全面重建方案
 
-> 状态：2026-09-13 叶森批准执行
+> 状态：2026-09-13 锦囊信息批准执行
 > 分支：`ui/v4-rebuild`（起点 22fa4f5 = zcode 在途改动检查点；原始 patch 另存 `backups/zcode-v4-wip-20260913.patch`）
 > 设计基准：`docs/mockup/v4/*.html` 与渲染稿 `output/mockup-v4/*.png`
 > 系统背景：`docs/LawLink-改进分析报告-v5-20260913.docx`

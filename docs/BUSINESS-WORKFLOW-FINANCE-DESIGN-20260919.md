@@ -11,7 +11,7 @@
 ## 目录与执行约定
 
 - `prisma/workflow-finance-proposal.prisma` 是候选模型，运行模型暂为 `prisma/schema.prisma`。后续与新写入入口及全站统计一起切换，不能只升级结构后继续使用旧写入方式。
-- `docs/BUSINESS-WORKFLOW-FINANCE-MIGRATION-20260919.sql` 为结构审阅 SQL，以现行模型与候选模型 diff 生成并补充 CHECK。必须在空财务表上执行，款项性质没有默认值；不包含自动删数或猜测式填充。
+- `prisma/migrations-archive-20260921/20260919000002_business_workflow_repair/migration.sql` 为结构审阅 SQL 正本（旧 `docs/BUSINESS-WORKFLOW-FINANCE-MIGRATION-20260919.sql` 路径已改为存根），以现行模型与候选模型 diff 生成并补充 CHECK。必须在空财务表上执行，款项性质没有默认值；不包含自动删数或猜测式填充。
 - `scripts/trial-workflow-finance-migration.ts` 新建独立测试库，先初始化现行空模型，再执行新版 SQL、写入全新合成样本并验证约束，不复制业务数据。
 - `scripts/workflow-finance-fixtures.ts` 仅为独立验收数据工厂，不是业务登记服务或默认安装 seed。
 - `scripts/verify-workflow-ledger.ts` 验证分配服务权限、余额、并发及审计原子性；`scripts/preview-workflow-ledger.ts` 用独立库验证实际页面。

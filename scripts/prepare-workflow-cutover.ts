@@ -10,7 +10,7 @@ import {insertFinanceRowTx} from '../src/server/finance/allocation-internals';
 import {seedWorkflowDemo} from './seed-workflow-demo';
 
 const schema='prisma/schema.prisma';
-const migration='docs/BUSINESS-WORKFLOW-FINANCE-MIGRATION-20260919.sql';
+const migration='prisma/migrations-archive-20260921/20260919000002_business_workflow_repair/migration.sql';
 const output='docs/BUSINESS-WORKFLOW-LOCAL-CUTOVER-20260919.sql';
 const preserved=new Set(['User','UserIdentityDocument','RoleDefinition','RolePermission','Team','TeamMember','CauseOfAction','CustomFieldDef','DeadlineRule','StageTemplate','SystemSetting','DocumentTemplate','SealTypeConfig','SealPurposeConfig','ApprovalPermissionGroup','ApprovalPermissionMember','ApprovalPermissionRule','AuditLog','ExternalCallLog','FirmFile','Announcement','ExternalContact']);
 const special=new Set(['Document','Notification','JobQueue']);

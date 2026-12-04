@@ -10,7 +10,7 @@
 
 > **版本范围**：本指南用于 `v2.0.0` 全新安装；旧库升级须按第十五节及增量升级指南执行。整套云服务器 / Docker 部署未在本次重跑；HTTPS 入口提供 Caddy 与 Nginx 两套可选方案，测试结果见[发布验证](./RELEASE-VALIDATION-v2.0.0.md)。
 >
-> 同目录 Word 安装指南是 v1.2 历史副本，未随本轮修订，不作为当前步骤依据。
+> Word 安装指南 v1.2 历史副本已归档至 [`docs/archive/word-history/LawLink-云服务器安装指南.docx`](./archive/word-history/LawLink-云服务器安装指南.docx)，未随本轮修订，不作为当前步骤依据。
 
 ## 部署方案
 
