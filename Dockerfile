@@ -17,6 +17,9 @@ RUN npm ci
 
 FROM node:22-bookworm-slim AS builder
 WORKDIR /app
+# next build 在低内存宿主机上可能被 OOM killer 终止；给 Node 堆显式 4GB 上限。
+# 仍需宿主机有足够可用内存，4GB 不是内存不足时的万能绕过手段。
+ENV NODE_OPTIONS="--max-old-space-size=4096"
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates openssl \
  && rm -rf /var/lib/apt/lists/*

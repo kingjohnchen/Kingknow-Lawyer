@@ -24,8 +24,6 @@ outputs
 .claude-sessions
 .playwright-cli
 
-截图
-参考
-
+# Keep this file ASCII-only: BuildKit rejects non-ASCII bytes in ignore patterns.
 # Local test and browser artifacts are not release content
 output/

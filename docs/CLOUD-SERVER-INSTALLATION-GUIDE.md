@@ -250,6 +250,8 @@ COMPOSE_FILE=docker-compose.yml:docker-compose.cloud.yml
 COMPOSE_PROFILES=full
 ```
 
+若沿用本文默认的数据库账号/密码 `kingknow` / `kingknow`，宿主机进程连接串就是 `postgresql://kingknow:kingknow@localhost:5432/kingknow?schema=public`。库名必须是 `kingknow`，不能是旧的 `lawlink`；写错会连到不存在的库，表现为登录页提示「未检测到系统管理员」。
+
 在 `nano` 中保存：按 `Ctrl + O`，再按回车；退出：按 `Ctrl + X`。
 
 特别注意：`STORAGE_ENCRYPTION_KEY` 丢失后，即使数据库和附件文件仍在，加密附件也可能无法恢复。它必须和备份一起保存在异地安全位置，但不得公开。
@@ -314,7 +316,9 @@ sudo docker compose build app
 
 首次构建需要下载依赖，通常要几分钟到二十多分钟，取决于服务器和网络。命令仍在滚动输出时不要关闭窗口、不要反复按回车。
 
-如果出现 `Killed`、`out of memory` 或构建突然中止，通常是内存不足。优先升级到 8 GB 内存；不要通过删除校验或修改项目代码绕过构建。
+如果出现 `Killed`、`out of memory` 或构建突然中止，通常是内存不足。Dockerfile 的 `builder` 阶段已设置 `ENV NODE_OPTIONS="--max-old-space-size=4096"`，把 Node 堆上限固定为 4 GB；这能避免堆无限增长，但不能替代物理内存。优先升级到 8 GB 内存后重新构建；不要通过删除校验或修改项目代码绕过构建。若仍失败，见第十六节第 7 项「宿主机 next-server 进程方案」。
+
+如果构建在读取构建上下文时就报 `.dockerignore` 解析错误，见第十六节第 6 项。仓库当前 `.dockerignore` 已保持纯 ASCII 与 LF 换行，自行添加规则时不要写入中文目录名、BOM 或不可见控制字符。
 
 ### 3. 创建数据库表并初始化基础数据（一次完成）
 
@@ -667,13 +671,69 @@ sudo journalctl -u caddy --no-pager -n 100
 
 ### 4. 初始管理员无法登录
 
-若登录页显示「系统尚未完成初始化」，说明数据库里没有启用的系统超级管理员；请回到第九节第 3 步执行 `npm run db:init`，并查看应用启动日志中的初始化检查错误。能打开登录页不等于已完成初始化。确认 seed 是否成功执行，并核对 `.env` 中的 `SEED_ADMIN_EMAIL`。seed 使用 `upsert`，再次运行不会修改已经存在的管理员密码，因此不能把“重跑 seed”当作重置密码方法。
+若登录页显示「系统尚未完成初始化」，先看应用启动日志中的初始化检查错误。**最常见的原因之一是 `.env` 的 `DATABASE_URL` 指向了不存在的旧库：迁移和 seed 实际写进了另一个库，当前应用连接的库里自然没有管理员。能打开登录页不等于连上了正确的数据库。
+
+只查看连接串里的库名，避免回显密码：
+
+```bash
+grep -o '5432/[A-Za-z0-9_]*' .env
+# 期望输出：5432/kingknow
+```
+
+宿主机进程方案的 `.env` 应写：
+
+```bash
+DATABASE_URL="postgresql://kingknow:kingknow@localhost:5432/kingknow?schema=public"
+```
+
+Docker Compose 场景下，`app` 容器由 `docker-compose.yml` 注入 `db:5432/kingknow`，但 `POSTGRES_DB`、`POSTGRES_USER`、`POSTGRES_PASSWORD` 仍须与上表的库名和账号一致；旧的 `lawlink` 库名会导致同样的问题。
+
+修正后重新执行 `npm run db:init`（容器内为 `sudo docker compose run --rm app npm run db:init`），再启动应用。可用下列命令确认当前连接的库里已有启用的超级管理员：
+
+```bash
+psql "$DATABASE_URL" -c "select count(*) from \"User\" where \"active\" = true and \"systemRole\" = 'SUPER_ADMIN';"
+```
+
+若仍无管理员，再核对 `.env` 中的 `SEED_ADMIN_EMAIL`。seed 使用 `upsert`，再次运行不会修改已经存在的管理员密码，因此不能把“重跑 seed”当作重置密码方法。
 
 ### 5. 构建时出现 Killed 或内存不足
 
-优先把服务器升级到 8 GB 内存后重新构建。临时交换空间只能应急，不能替代长期内存配置。
+优先把服务器升级到 8 GB 内存后重新构建。Dockerfile 的 `builder` 阶段已加入 `ENV NODE_OPTIONS="--max-old-space-size=4096"`，将 Node 堆上限设为 4 GB；它只对堆增长生效，内存不足时仍可能被系统 OOM killer 终止。临时交换空间只能应急，不能替代长期内存配置。若升级内存后仍失败，改用第 7 项宿主机进程方案。
 
-### 6. 磁盘快满了
+### 6. Docker 构建失败：`.dockerignore` 含非 ASCII 字符
+
+症状：执行 `sudo docker compose build app` 时，BuildKit 在读取构建上下文阶段即报 `.dockerignore` 解析错误（例如指向某一行的 `failed to parse` / `invalid`），构建尚未进入 `npm ci` 就中止。
+
+原因：`.dockerignore` 中出现了非 ASCII 字节，包括中文目录名、全角空格、UTF-8 BOM 或不可见控制字符。BuildKit 的忽略模式解析器对此敏感。本仓库的 `.dockerignore` 已统一为 LF 换行和纯 ASCII，并移除了中文示例模式；自行新增排除规则时请保持 ASCII。
+
+处理：检查并移除该文件中的非 ASCII 字符后重新构建：
+
+```bash
+LC_ALL=C grep -nP '[^\x00-\x7F]' .dockerignore
+sudo docker compose build app
+```
+
+第一条命令应无输出。若仍失败，可暂时改用第 7 项宿主机进程方案。
+
+### 7. 宿主机 next-server 进程方案（Docker 构建失败时的替代）
+
+当 Docker 构建受 OOM 或 `.dockerignore` 解析问题阻碍时，可直接在宿主机运行 Next.js 生产进程。该方案已在当前部署环境验证，功能完整可用；它不是 Docker 方案的默认替代，只在容器构建受阻时使用。
+
+```bash
+cd /opt/kingknow
+npm ci
+npx prisma generate
+NEXT_DIST_DIR=.next-build npm run build
+# 配置 .env 后一次性初始化数据库与基础数据
+npm run db:init
+npm run start
+```
+
+`npm run start` 内部执行 `NEXT_DIST_DIR=.next-build next start`，默认监听 `127.0.0.1:3000`。建议用 systemd 托管，`ExecStart` 指向 `/usr/bin/npm run start`，`WorkingDirectory` 为 `/opt/kingknow`，并设置 `Environment=NODE_ENV=production`。Caddy 或 Nginx 反向代理配置不变，仍指向 `127.0.0.1:3000`。
+
+注意：此方案不走 Docker Compose，备份与升级改为在宿主机执行 `./scripts/backup.sh` 和 `npm run db:init`。不要同时启动 Docker 容器与宿主机进程，避免 3000 端口冲突。
+
+### 8. 磁盘快满了
 
 先执行：
 
@@ -701,6 +761,7 @@ rm -rf /opt/kingknow
 
 以下项目是环境验收的一部分，仍须先处理本页开头列明的依赖安全风险：
 
+- [ ] `.env` 的 `DATABASE_URL` 指向实际库 `kingknow`，宿主机进程方案为 `postgresql://kingknow:kingknow@localhost:5432/kingknow?schema=public`；
 - [ ] **已执行 `npm run db:init`**（容器内为 `sudo docker compose run --rm app npm run db:init`），在 `migrate deploy` 之后、首次启动/登录之前完成 seed 初始化；
 - [ ] 登录页未显示「系统尚未完成初始化」，启动日志无初始化检查错误；
 - [ ] 使用 Ubuntu Server 24.04 LTS 64 位；
